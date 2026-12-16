@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "majLe": "2026-12-16",
+  "note": "Dates déjà publiées par l'instance seulement. Jamais de prévision. Jamais de Mawlid, de 27 Rajab, de 15 Cha'bân ni de kandil. Relu par la référente avant chaque mise en ligne.",
+  "annonces": [
+    { "instance": "maroc", "annee": 1448, "mois": 7, "premier": "2026-12-11", "type": "annonce", "methode": "observation", "annonceLe": "2026-12-09", "lien": "https://fr.hespress.com/499813-le-1er-rajab-1448-correspondera-au-vendredi-11-decembre.html", "lienVisible": true },
+    { "instance": "turquie", "annee": 1448, "mois": 7, "premier": "2026-12-10", "type": "calendrier", "methode": "calcul", "annonceLe": null, "lien": "https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026", "lienVisible": false },
+    { "instance": "turquie", "annee": 1448, "mois": 8, "premier": "2027-01-09", "type": "calendrier", "methode": "calcul", "annonceLe": null, "lien": "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154", "lienVisible": false },
+    { "instance": "turquie", "annee": 1448, "mois": 9, "premier": "2027-02-08", "type": "calendrier", "methode": "calcul", "annonceLe": null, "lien": "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154", "lienVisible": false },
+    { "instance": "turquie", "annee": 1448, "mois": 10, "premier": "2027-03-09", "type": "calendrier", "methode": "calcul", "annonceLe": null, "lien": "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154", "lienVisible": false },
+    { "instance": "cfcm", "annee": 1448, "mois": 9, "premier": "2027-02-08", "type": "annonce", "methode": "calcul", "annonceLe": "2026-12-16", "lien": "https://cfcm-officiel.fr/communique-le-premier-jour-de-ramadan-1448-2027-estlundi-8-fevrier-2027/", "lienVisible": true },
+    { "instance": "cfcm", "annee": 1448, "mois": 10, "premier": "2027-03-09", "type": "annonce", "methode": "calcul", "annonceLe": "2026-12-16", "lien": "https://cfcm-officiel.fr/communique-le-premier-jour-de-ramadan-1448-2027-estlundi-8-fevrier-2027/", "lienVisible": true }
+  ]
+}
