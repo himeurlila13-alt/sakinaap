@@ -62,7 +62,9 @@
   .ouverture::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--voile)) 0%, rgba(var(--voile),.92) 40%, rgba(var(--voile),.35) 72%, rgba(var(--voile),.08) 100%); }
   .ouverture::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(var(--voile),0), rgb(var(--voile))); }
   .ouverture .enveloppe { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 120px; padding-bottom: 70px; }
-  .surtitre { font-size: 13px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--or); margin: 0 0 14px; }
+  /* Surtitre en pastille : texte prune foncé sur rose très clair (contraste 9,7:1). */
+  .surtitre { display: inline-block; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 1px; text-transform: uppercase; color: var(--hiver-f); background: #F6E9F2; border: 1px solid rgba(166,85,145,.28); border-radius: 999px; padding: 7px 16px; margin: 0 0 16px; }
+  @media (prefers-color-scheme: dark) { .surtitre { color: #F6D9EC; background: #3A2434; border-color: rgba(208,141,190,.35); } }
   h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(40px, 6vw, 64px); line-height: 1.06; margin: 0 0 18px; }
   h1 em, h2 em { color: var(--hiver); }
   .chapo { font-size: 19px; color: var(--gris); margin: 0 0 28px; max-width: 32em; }
@@ -78,6 +80,7 @@
     .ouverture::before { background: linear-gradient(180deg, rgba(var(--voile),.1) 0%, rgba(var(--voile),.5) 240px, rgb(var(--voile)) 430px); }
     .ouverture .enveloppe { grid-template-columns: 1fr; text-align: center; padding-top: 250px; gap: 34px; }
     .chapo { margin-inline: auto; } .boutons { justify-content: center; }
+    .surtitre { border-radius: 18px; padding: 7px 14px; }
     .telephone { width: min(270px, 70vw); aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; border-radius: 30px; }
   }
 
