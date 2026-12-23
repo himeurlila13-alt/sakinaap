@@ -40,6 +40,9 @@ h3 { font-size: 18px; margin: 26px 0 6px; }
 @media (max-width: 560px) { .deux { grid-template-columns: 1fr; } }
 .encadre { background: var(--carte); border: 1px solid var(--sable); border-radius: 18px; padding: 16px 20px; margin: 18px 0; }
 .encadre.automne { border-left: 4px solid var(--automne); }
+.encadre.printemps { border-left: 4px solid var(--printemps); }
+.encadre.printemps .titre { color: var(--printemps-f); }
+@media (prefers-color-scheme: dark) { .encadre.printemps .titre { color: var(--printemps); } }
 .encadre .titre { display: block; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--automne); margin-bottom: 6px; }
 .encadre ul, .encadre ol { margin: 0; padding-left: 20px; }
 .encadre p { margin: 0 0 8px; }
