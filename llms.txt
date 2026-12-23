@@ -1,15 +1,15 @@
 # SakinApp
 
-> SakinApp est une application mobile gratuite, en français, pour les femmes musulmanes qui veulent comprendre leur cycle menstruel et vivre leur foi avec régularité, sans culpabilité. Elle suit le cycle en quatre saisons (Hiver, Printemps, Été, Automne), donne les horaires de prière avec l'adhan, met les prières en pause pendant les règles et accompagne le ghusl, propose des invocations sourcées et la mémorisation des 99 noms d'Allah. Sans compte : les données restent sur le téléphone. Pour iPhone et Android. Créée par Lila Himeur (Studio Lila, France).
+> SakinApp est une application mobile gratuite pour les femmes musulmanes, compagne de tout le cycle. Elle donne à chaque phase le nom d'une saison (Hiver, Printemps, Été, Automne), donne les horaires de prière avec l'adhan, met les prières en pause pendant les règles et accompagne le ghusl, propose des invocations sourcées et la mémorisation des 99 noms d'Allah. Sans compte : les données restent sur le téléphone. Pour iPhone et Android, en français et en anglais. Créée par Lila Himeur (France).
 
 ## À qui s'adresse SakinApp
 
 À la femme musulmane qui veut prier, faire son dhikr et lire le Coran avec régularité, se rapprocher d'Allah, tout en suivant et en comprenant son cycle. Le ton est doux, chaleureux, jamais culpabilisant, jamais médical, et toujours tourné vers Allah.
 
-## Ce que l'appli propose
+## Ce que SakinApp propose
 
 ### Le cycle en quatre saisons
-- Hiver = les règles (phase menstruelle), Printemps = phase folliculaire, Été = ovulation, Automne = phase lutéale. Les couleurs, les photos et les conseils de l'appli changent avec la saison du jour.
+- Hiver = les règles (phase menstruelle), Printemps = phase folliculaire, Été = ovulation, Automne = phase lutéale. Les couleurs, les photos et les conseils de SakinApp changent avec la saison du jour.
 - Calendrier : noter le flux (aucun, traces, léger, moyen, abondant), les ressentis du corps, de l'énergie et du cœur, et une note privée.
 - Prévisions des prochaines règles et de l'ovulation, qui apprennent des derniers cycles, avec une fenêtre quand le cycle varie.
 - Tendances : durée des cycles et des règles, ressentis et humeurs les plus fréquents, saison par saison.
@@ -43,7 +43,7 @@
 
 - Pas un avis médical : les repères santé sont sourcés mais ne remplacent pas une professionnelle de santé.
 - Pas un moyen de contraception : les prévisions sont des estimations.
-- Pas une fatwa : sur les questions de fiqh, l'appli présente les avis sourcés et les divergences entre savants, et invite à demander à une personne de science pour un cas personnel.
+- Pas une fatwa : sur les questions de fiqh, SakinApp présente les avis sourcés et les divergences entre savants, et invite à demander à une personne de science pour un cas personnel.
 - Pas de yoga, de méditation non islamique ni d'astrologie : le réconfort passe par Allah, le dhikr et l'invocation.
 
 ## Confidentialité
@@ -62,7 +62,7 @@ Chaque verset et chaque hadith cité est vérifié dans les recueils (numérotat
 
 ## Pages principales
 
-- [Accueil : présentation de l'appli](https://sakinaap.com/): fonctionnalités, quatre saisons du cycle, confidentialité des données
+- [Accueil : présentation de SakinApp](https://sakinaap.com/): fonctionnalités, quatre saisons du cycle, confidentialité des données
 - [Fiches offertes](https://sakinaap.com/fiches): fiches PDF gratuites à imprimer, dont « Mes invocations pendant mes règles » (https://sakinaap.com/telechargements/invocations-pendant-les-regles.pdf) et le livret « Les 99 noms d'Allah » (https://sakinaap.com/telechargements/99-noms-d-allah.pdf) : liste d'at-Tirmidhi 3507, sens de chaque nom et une invocation sourcée (Coran, Bukhari, Muslim, at-Tirmidhi, Abu Dawud, Ibn Majah)
 - [Application de cycle menstruel pour femme musulmane](https://sakinaap.com/application-cycle-menstruel-musulmane): le cycle en quatre saisons, la prière en pause pendant les règles, le ghusl pas à pas, les jours de jeûne à rattraper, données sur le téléphone (Muslim 335, al-Bukhari 321)
 - [Horaires de prière et adhan, avec la pause pendant les règles](https://sakinaap.com/horaires-de-priere-et-regles): horaires pour sa ville selon la méthode de sa mosquée, l'adhan, pas de rattrapage des prières des règles (Muslim 335, al-Bukhari 321)
@@ -76,6 +76,48 @@ Chaque verset et chaque hadith cité est vérifié dans les recueils (numérotat
 - [Les 4 phases du cycle menstruel : tes 4 saisons](https://sakinaap.com/blog/4-saisons-du-cycle): règles (Hiver), phase folliculaire (Printemps), ovulation (Été), phase lutéale (Automne), la pratique religieuse au fil du cycle, avec FAQ (al-Bukhari 6464, NHS)
 - [Le ghusl après les règles, pas à pas](https://sakinaap.com/blog/ghusl-apres-les-regles): savoir quand les règles sont finies, ce qui est obligatoire, la manière complète, la question des tresses (al-Bukhari 248, Muslim 330 et 332, al-Muwatta' 2/97, Coran 2:222)
 - [Soulager le SPM naturellement : vivre ton Automne avec douceur](https://sakinaap.com/blog/spm-naturel): alimentation, activité physique, sommeil et dhikr pour le syndrome prémenstruel, avec FAQ et sources (Coran 13:28, al-Bukhari 1975 et 351, Muslim 1159, Manuel MSD, NHS)
+- [Ton Printemps : une seule habitude, pas dix](https://sakinaap.com/blog/printemps-une-seule-habitude): pourquoi choisir une seule bonne habitude après les règles (phase folliculaire) et comment la garder au fil du cycle, avec FAQ et sources (Coran 65:3, al-Bukhari 1 et 6464, Muslim 783 et 1907, NHS, Lally et al. 2010)
+
+## Questions fréquentes
+
+### Quelle application pour suivre ses règles quand on est musulmane ?
+SakinApp est une application gratuite pour iPhone et Android, pensée pour les femmes musulmanes. Elle accompagne tout ton cycle en quatre saisons, met tes prières en pause pendant tes règles, t'explique le ghusl pas à pas et compte tes jours de jeûne à rattraper. Sans compte : tes données restent sur ton téléphone.
+
+### Qu'est-ce que les quatre saisons du cycle ?
+SakinApp donne à chaque phase du cycle le nom d'une saison : l'Hiver pour les règles (repos et douceur), le Printemps quand l'énergie remonte, l'Été pour le pic d'énergie, l'Automne quand tout ralentit. Connaître sa saison aide à comprendre ses hauts et ses bas, sans culpabiliser.
+
+### Comment savoir quand faire le ghusl après les règles ?
+Le Coran parle du temps des règles, puis du moment où la femme se purifie (Coran 2:222). Pour savoir que les règles sont finies, Aïcha répondait aux femmes : « Ne vous pressez pas, jusqu'à voir les pertes blanches » (al-Muwatta' 2/97) ; pour celles qui n'ont pas ces pertes, les savants retiennent une sécheresse complète. Dans SakinApp, tu confirmes toi-même la fin de tes règles, puis le ghusl t'est expliqué pas à pas.
+
+### Doit-on rattraper les prières manquées pendant les règles ?
+Non. Aïcha rapporte qu'on ordonnait aux femmes de rattraper le jeûne, mais pas la prière (Muslim 335 ; al-Bukhari 321). SakinApp met tes prières en pause pendant tes règles et compte tes jours de jeûne à rattraper.
+
+### Peut-on faire du dhikr et des invocations pendant les règles ?
+Oui. Allah promet un pardon et une énorme récompense aux hommes et aux femmes qui L'invoquent souvent (Coran 33:35, sens). Les savants sont unanimes : le dhikr et les invocations, du cœur et de la langue, sont permis pendant les règles (an-Nawawi, al-Adhkar) ; le jour de l'Aïd, les femmes qui avaient leurs règles faisaient le takbir et les invocations avec les autres (al-Bukhari 971). Pendant ton Hiver, SakinApp garde ouverts ton dhikr, tes invocations et les 99 noms d'Allah.
+
+### SakinApp est-elle gratuite ?
+Oui. Tout ce qui touche à ta pratique (prières, pureté, jeûnes, invocations, 99 noms) restera toujours gratuit.
+
+### Faut-il créer un compte ?
+Non. Tu ouvres SakinApp, tu réponds à trois petites questions, et c'est parti. Rien n'est envoyé sur un serveur.
+
+### Mes données de cycle sont-elles partagées ?
+Non. SakinApp n'a ni compte ni serveur pour tes données : ton cycle, ton journal et tes prières restent sur ton téléphone. Pas de publicité, rien n'est revendu.
+
+### Sur quels téléphones ?
+iPhone et Android. Elle est disponible sur l'App Store et sur Google Play.
+
+### Les horaires de prière sont-ils fiables ?
+Ils sont calculés pour ta ville avec la méthode de ta mosquée (France 12°, Ligue islamique mondiale, Umm al-Qura…), et tu peux ajuster chaque prière à la minute près.
+
+### Est-ce un moyen de contraception ?
+Non. Les prévisions sont des estimations, et SakinApp ne remplace ni un avis médical ni l'avis d'une personne de science.
+
+## English
+
+- [Muslim Period Tracker App: Cycle, Prayer Pause, Ghusl & Fasts](https://sakinaap.com/en/muslim-period-tracker-app)
+- [Prayer During Your Period, and the Ghusl After It, Step by Step](https://sakinaap.com/en/prayer-during-period)
+- [Memorise the 99 Names of Allah (Asma ul Husna), at Your Own Pace](https://sakinaap.com/en/99-names-of-allah)
 
 ## Contact
 
