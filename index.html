@@ -18,9 +18,16 @@
 <meta property="og:description" content="SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.">
 <meta property="og:image" content="https://sakinaap.com/img/fonds/ete.jpg">
 <meta property="og:url" content="https://sakinaap.com/">
+<meta property="og:site_name" content="SakinApp">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Roses et pêches dans la lumière d'été">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/fonds/printemps-1200.webp" fetchpriority="high">
 <link rel="stylesheet" href="/menu.css">
 <style>
 /* Page d'accueil, version B validée par Lila le 24/12/2026 (fiche A-CODER-site-B, point 0 ; maquette anime/index.html).
@@ -49,7 +56,7 @@ header.menu-site::before{background:rgba(250,246,240,.86);-webkit-backdrop-filte
 .menu-panneau a{font-family:Lora,Georgia,serif}
 
 /* Le haut : la photo du printemps derrière, le texte à gauche, le téléphone incliné à droite */
-.ouverture{padding:0;position:relative;overflow:hidden;background:#EEF2EC url(/img/fonds/printemps.jpg) 50% 55%/cover no-repeat}
+.ouverture{padding:0;position:relative;overflow:hidden;background:#EEF2EC url(/img/fonds/printemps-1200.webp) 50% 55%/cover no-repeat}
 .ouverture:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(252,240,240,.92) 0,rgba(252,240,240,.78) 36%,rgba(252,240,240,.12) 62%,rgba(252,240,240,0) 100%)}
 .ouverture:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(252,247,245,0),var(--creme))}
 .ouverture .enveloppe{position:relative;z-index:2;min-height:520px;padding-top:44px;padding-bottom:56px}.ouverture .txt{max-width:560px;position:relative;z-index:2}
@@ -78,7 +85,7 @@ h1{font-size:54px;line-height:1.08;font-weight:600;color:var(--titreH);margin:18
 .tuile{grid-row:span 2;width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 .tuile img{width:46px;height:46px;border-radius:50%}
 .t-automne{background:var(--automneS)}.t-printemps{background:var(--printempsS)}.t-hiver{background:var(--hiverS)}.t-ete{background:var(--eteS)}
-.pi h3{font-size:18px;font-weight:600;margin-top:2px}.pi p{margin:0;font-size:13.5px;line-height:1.5;color:var(--doux)}
+.pi h2{font-size:18px;font-weight:600;margin-top:2px}.pi p{margin:0;font-size:13.5px;line-height:1.5;color:var(--doux)}
 
 /* Titres de section */
 section{padding:44px 0}
@@ -197,7 +204,7 @@ footer a:hover{text-decoration:underline}
   .piliers .enveloppe{gap:10px;padding:14px 20px 14px 32px}
   .pi{grid-template-columns:46px 1fr;gap:1px 16px}.tuile{width:46px;height:46px;border-radius:11px}.tuile img{width:34px;height:34px}
   .piliers .pi:nth-child(1) .tuile{background:#F6E1D9}.piliers .pi:nth-child(2) .tuile{background:#EFE6D6}.piliers .pi:nth-child(3) .tuile{background:#F8E4DE}
-  .pi h3{font-size:15.5px;font-weight:600;color:#2D2420}.pi p{font-size:12px;line-height:1.32;color:var(--texte)}
+  .pi h2{font-size:15.5px;font-weight:600;color:#2D2420}.pi p{font-size:12px;line-height:1.32;color:var(--texte)}
   /* Les 4 saisons côte à côte, toutes visibles (pas de carrousel) */
   .saisons{background:#F7E8E1;border-radius:18px 18px 0 0;margin:0 2px;padding:14px 0 22px}
   .titre h2{font-size:22px;text-wrap:balance}.saisons .titre h2{color:#2D2420}.saisons .titre p{margin-top:4px}.saisons .titre{margin-bottom:12px}
@@ -249,6 +256,8 @@ footer a:hover{text-decoration:underline}
 .btnT .rond{flex:none;width:44px;height:44px;border-radius:50%;background:#C9A96E;color:#2D2420;display:flex;align-items:center;justify-content:center}
 .btnT .rond svg{width:22px;height:22px;stroke-width:2.2}
 .btnT:hover{background:#3B2F2A}
+.gros-t{font:inherit;color:inherit;margin:0}
+.titre p a,.fct p a,.fct h3 a{color:inherit;text-decoration:underline;text-decoration-color:#C9A96E;text-underline-offset:3px}
 @media(max-width:375px){.stores{--bh:44px}h1{font-size:28px}.sais{gap:4px}.sc{flex-basis:calc((100% - 12px) / 4)}.sc .cc{padding:6px 4px 9px}.sc h3 img{display:none}.enveloppe{padding:0 14px}}
 </style>
 <script type="application/ld+json">
@@ -265,7 +274,7 @@ footer a:hover{text-decoration:underline}
    "operatingSystem": "iOS, Android",
    "applicationCategory": "HealthApplication",
    "applicationSubCategory": "Cycle menstruel et pratique religieuse",
-   "inLanguage": "fr",
+   "inLanguage": ["fr", "en"],
    "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
@@ -459,7 +468,7 @@ footer a:hover{text-decoration:underline}
 <main>
 <section class="ouverture" id="haut"><div class="enveloppe">
 <div class="txt"><div class="haut">
-<span class="pill"><img src="/img/medaillons/lune.png" alt="" width="22" height="22">Cycle féminin · Foi · Sérénité</span>
+<span class="pill"><img src="/img/medaillons/lune-112.webp" alt="" width="22" height="22">Cycle féminin · Foi · Sérénité</span>
 <h1>Vis ton cycle en harmonie avec ta foi.</h1>
 <p class="lead">SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.</p>
 </div>
@@ -473,23 +482,23 @@ footer a:hover{text-decoration:underline}
 </div></section>
 
 <div class="piliers"><div class="enveloppe">
-<div class="pi"><span class="tuile t-automne"><img src="/img/medaillons/fleur.png" alt="" width="46" height="46"></span><h3>Comprends ton cycle</h3><p>Suis tes quatre phases, ton énergie et tes ressentis pour mieux comprendre ton corps.</p></div>
-<div class="pi"><span class="tuile t-printemps"><img src="/img/medaillons/tapis.png" alt="" width="46" height="46"></span><h3>Vis ta foi sereinement</h3><p>Horaires de prière, règles de pureté, invocations et repères religieux sourcés.</p></div>
-<div class="pi"><span class="tuile t-hiver"><img src="/img/medaillons/rose.png" alt="" width="46" height="46"></span><h3>Prends soin de toi</h3><p>Des mots doux, des rappels bienveillants et un accompagnement sans culpabilisation.</p></div>
+<div class="pi"><span class="tuile t-automne"><img src="/img/medaillons/fleur-112.webp" alt="" width="46" height="46"></span><h2>Comprends ton cycle</h2><p>Suis tes quatre phases, ton énergie et tes ressentis pour mieux comprendre ton corps.</p></div>
+<div class="pi"><span class="tuile t-printemps"><img src="/img/medaillons/tapis-112.webp" alt="" width="46" height="46"></span><h2>Vis ta foi sereinement</h2><p>Horaires de prière, règles de pureté, invocations et repères religieux sourcés.</p></div>
+<div class="pi"><span class="tuile t-hiver"><img src="/img/medaillons/rose-112.webp" alt="" width="46" height="46"></span><h2>Prends soin de toi</h2><p>Des mots doux, des rappels bienveillants et un accompagnement sans culpabilisation.</p></div>
 </div></div>
 
 <section class="saisons" id="saisons"><div class="enveloppe">
-<div class="titre"><h2>Ton cycle a <em>quatre saisons</em></h2><p><span class="long">Chaque phase a son énergie. SakinApp t'aide à comprendre la tienne, et ses couleurs changent avec toi, jour après jour.</span><span class="court">Chaque phase a son énergie. SakinApp s'adapte à ton quotidien.</span></p></div>
+<div class="titre"><h2>Ton cycle a <em>quatre saisons</em></h2><p><span class="long">Chaque phase a son énergie. SakinApp t'aide à <a href="/blog/4-saisons-du-cycle">comprendre la tienne</a>, et ses couleurs changent avec toi, jour après jour.</span><span class="court">Chaque phase a son énergie. SakinApp s'adapte à ton quotidien.</span></p></div>
 <div class="sais">
-<div class="sc hiver"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/lune.png" alt="" width="26" height="26" loading="lazy">Hiver</h3><p><span class="long">Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span><span class="court">Repos et douceur.</span></p></div></div>
-<div class="sc printemps"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/pousse.png" alt="" width="26" height="26" loading="lazy">Printemps</h3><p><span class="long">L'énergie remonte : le moment de reprendre ton élan.</span><span class="court">L'énergie remonte.</span></p></div></div>
-<div class="sc ete"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/soleil.png" alt="" width="26" height="26" loading="lazy">Été</h3><p><span class="long">Ton pic d'énergie : bouger, partager, rayonner.</span><span class="court">Pic d'énergie : bouger et rayonner.</span></p></div></div>
-<div class="sc automne"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/feuille.png" alt="" width="26" height="26" loading="lazy">Automne</h3><p><span class="long">On ralentit, on écoute son corps, on se prépare.</span><span class="court">On ralentit et on se prépare.</span></p></div></div>
+<div class="sc hiver"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/lune-112.webp" alt="" width="26" height="26" loading="lazy">Hiver</h3><p><span class="long">Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span><span class="court">Repos et douceur.</span></p></div></div>
+<div class="sc printemps"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/pousse-112.webp" alt="" width="26" height="26" loading="lazy">Printemps</h3><p><span class="long">L'énergie remonte : le moment de reprendre ton élan.</span><span class="court">L'énergie remonte.</span></p></div></div>
+<div class="sc ete"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/soleil-112.webp" alt="" width="26" height="26" loading="lazy">Été</h3><p><span class="long">Ton pic d'énergie : bouger, partager, rayonner.</span><span class="court">Pic d'énergie : bouger et rayonner.</span></p></div></div>
+<div class="sc automne"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/feuille-112.webp" alt="" width="26" height="26" loading="lazy">Automne</h3><p><span class="long">On ralentit, on écoute son corps, on se prépare.</span><span class="court">On ralentit et on se prépare.</span></p></div></div>
 </div>
 </div></section>
 
 <section id="fonctions"><div class="enveloppe">
-<div class="titre"><h2>Tout ce qu'il te faut, <em>au même endroit</em></h2></div>
+<div class="titre"><h2>Tout ce qu'il te faut, <em>au même endroit</em></h2><p>Pensée pour la femme musulmane, avec des repères religieux sourcés et un ton doux, jamais de reproche.</p></div>
 <div class="tout">
 <div class="trio" role="img" aria-label="Trois écrans de SakinApp : le calendrier, les prières et les 99 noms d'Allah">
 <div class="tel t1"><div class="ecran"><img src="/img/ecran-calendrier-105.webp" alt="" width="480" height="1040" loading="lazy"></div></div>
@@ -497,23 +506,23 @@ footer a:hover{text-decoration:underline}
 <div class="tel t2"><div class="ecran"><img src="/img/ecran-prieres-105.webp" alt="" width="480" height="1040" loading="lazy"></div></div>
 </div>
 <ul class="fct">
-<li><span class="tuile t-automne"><img src="/img/medaillons/fleur.png" alt="" width="36" height="36" loading="lazy"></span><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></li>
-<li><span class="tuile t-printemps"><img src="/img/medaillons/tapis.png" alt="" width="36" height="36" loading="lazy"></span><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. Pendant tes règles, les prières se mettent en pause.</p></li>
-<li><span class="tuile t-hiver"><img src="/img/medaillons/lune.png" alt="" width="36" height="36" loading="lazy"></span><h3>Ton cycle, simplement</h3><p>Calendrier, flux, ressentis et notes. Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></li>
-<li><span class="tuile t-automne"><img src="/img/medaillons/goutte.png" alt="" width="36" height="36" loading="lazy"></span><h3>Pureté et jeûnes</h3><p>Le ghusl expliqué pas à pas avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></li>
-<li><span class="tuile t-ete"><img src="/img/medaillons/chapelet.png" alt="" width="36" height="36" loading="lazy"></span><h3>Les 99 noms d'Allah</h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></li>
-<li><span class="tuile t-hiver"><img src="/img/medaillons/rose.png" alt="" width="36" height="36" loading="lazy"></span><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></li>
+<li><span class="tuile t-automne"><img src="/img/medaillons/fleur-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></li>
+<li><span class="tuile t-printemps"><img src="/img/medaillons/tapis-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. <a href="/horaires-de-priere-et-regles">Pendant tes règles, les prières se mettent en pause.</a></p></li>
+<li><span class="tuile t-hiver"><img src="/img/medaillons/lune-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3>Ton cycle, simplement</h3><p><a href="/application-cycle-menstruel-musulmane">Calendrier, flux, ressentis et notes.</a> Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></li>
+<li><span class="tuile t-automne"><img src="/img/medaillons/goutte-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3>Pureté et jeûnes</h3><p><a href="/blog/ghusl-apres-les-regles">Le ghusl expliqué pas à pas</a> avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></li>
+<li><span class="tuile t-ete"><img src="/img/medaillons/chapelet-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3><a href="/99-noms-d-allah">Les 99 noms d'Allah</a></h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></li>
+<li><span class="tuile t-hiver"><img src="/img/medaillons/rose-112.webp" alt="" width="36" height="36" loading="lazy"></span><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></li>
 </ul></div></div></section>
 
 <div class="conf" id="confiance"><div class="enveloppe">
-<div class="gros"><img class="med" src="/img/medaillons/donnees-cadenas-112.webp" alt="" width="52" height="52" loading="lazy"><span>Ton cycle est intime.<br>Tes données le restent.</span></div>
+<div class="gros"><img class="med" src="/img/medaillons/donnees-cadenas-112.webp" alt="" width="52" height="52" loading="lazy"><h2 class="gros-t">Ton cycle est intime.<br>Tes données le restent.</h2></div>
 <div class="ci"><img class="med" src="/img/medaillons/donnees-porte-112.webp" alt="" width="44" height="44" loading="lazy"><span>Sans compte<br>ni inscription</span></div>
 <div class="ci"><img class="med" src="/img/medaillons/donnees-rose-cloche-112.webp" alt="" width="44" height="44" loading="lazy"><span>Sans publicité<br>ni traceur</span></div>
 <div class="ci"><img class="med" src="/img/medaillons/donnees-telephone-112.webp" alt="" width="44" height="44" loading="lazy"><span>Tout reste sur<br>ton téléphone</span></div>
 </div></div>
 
 <section id="avis"><div class="enveloppe">
-<div class="titre"><h2>Elles ont testé <em>SakinApp</em></h2></div>
+<div class="titre"><h2>Elles ont testé <em>SakinApp</em></h2><p>Les mots de sœurs qui ont essayé la première version de SakinApp.</p></div>
 <div class="avis">
 <blockquote><span class="av" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><p>« Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍 »</p><cite><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Aya, 21 ans</cite></blockquote>
 <blockquote><span class="av" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><p>« Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien »</p><cite><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Lisa, 33 ans</cite></blockquote>
@@ -522,14 +531,14 @@ footer a:hover{text-decoration:underline}
 <section id="questions"><div class="enveloppe"><div class="titre"><h2>Tes questions</h2></div><div class="faq">
 <details><summary>Quelle application pour suivre ses règles quand on est musulmane ?</summary><p>SakinApp est une application gratuite pour iPhone et Android, pensée pour les femmes musulmanes. Elle accompagne tout ton cycle en quatre saisons, met tes prières en pause pendant tes règles, t'explique le ghusl pas à pas et compte tes jours de jeûne à rattraper. Sans compte : tes données restent sur ton téléphone.</p></details>
 <details><summary>Qu'est-ce que les quatre saisons du cycle ?</summary><p>SakinApp donne à chaque phase du cycle le nom d'une saison : l'Hiver pour les règles (repos et douceur), le Printemps quand l'énergie remonte, l'Été pour le pic d'énergie, l'Automne quand tout ralentit. Connaître sa saison aide à comprendre ses hauts et ses bas, sans culpabiliser.</p></details>
-<details><summary>Comment savoir quand faire le ghusl après les règles ?</summary><p>Le Coran parle du temps des règles, puis du moment où la femme se purifie (Coran 2:222). Pour savoir que les règles sont finies, Aïcha répondait aux femmes : « Ne vous pressez pas, jusqu'à voir les pertes blanches » (al-Muwatta' 2/97) ; pour celles qui n'ont pas ces pertes, les savants retiennent une sécheresse complète. Dans SakinApp, tu confirmes toi-même la fin de tes règles, puis le ghusl t'est expliqué pas à pas.</p></details>
+<details><summary>Comment savoir quand faire le ghusl après les règles ?</summary><p>Le Coran parle du temps des règles, puis du moment où la femme se purifie (Coran 2:222). Pour savoir que les règles sont finies, Aïcha répondait aux femmes : « Ne vous pressez pas, jusqu'à voir les pertes blanches » (al-Muwatta' 2/97) ; pour celles qui n'ont pas ces pertes, les savants retiennent une sécheresse complète. Dans SakinApp, tu confirmes toi-même la fin de tes règles, puis <a href="/blog/ghusl-apres-les-regles">le ghusl t'est expliqué pas à pas</a>.</p></details>
 <details><summary>Doit-on rattraper les prières manquées pendant les règles ?</summary><p>Non. Aïcha rapporte qu'on ordonnait aux femmes de rattraper le jeûne, mais pas la prière (Muslim 335 ; al-Bukhari 321). SakinApp met tes prières en pause pendant tes règles et compte tes jours de jeûne à rattraper.</p></details>
-<details><summary>Peut-on faire du dhikr et des invocations pendant les règles ?</summary><p>Oui. Allah promet un pardon et une énorme récompense aux hommes et aux femmes qui L'invoquent souvent (Coran 33:35, sens). Les savants sont unanimes : le dhikr et les invocations, du cœur et de la langue, sont permis pendant les règles (an-Nawawi, al-Adhkar) ; le jour de l'Aïd, les femmes qui avaient leurs règles faisaient le takbir et les invocations avec les autres (al-Bukhari 971). Pendant ton Hiver, SakinApp garde ouverts ton dhikr, tes invocations et les 99 noms d'Allah.</p></details>
+<details><summary>Peut-on faire du dhikr et des invocations pendant les règles ?</summary><p>Oui. Allah promet un pardon et une énorme récompense aux hommes et aux femmes qui L'invoquent souvent (Coran 33:35, sens). Les savants sont unanimes : le dhikr et les invocations, du cœur et de la langue, sont permis pendant les règles (an-Nawawi, al-Adhkar) ; le jour de l'Aïd, les femmes qui avaient leurs règles faisaient le takbir et les invocations avec les autres (al-Bukhari 971). Pendant ton Hiver, SakinApp garde ouverts ton dhikr, <a href="/blog/invocations-pendant-les-regles">tes invocations</a> et les 99 noms d'Allah.</p></details>
 <details><summary>SakinApp est-elle gratuite ?</summary><p>Oui. Tout ce qui touche à ta pratique (prières, pureté, jeûnes, invocations, 99 noms) restera toujours gratuit.</p></details>
 <details><summary>Faut-il créer un compte ?</summary><p>Non. Tu ouvres SakinApp, tu réponds à trois petites questions, et c'est parti. Rien n'est envoyé sur un serveur.</p></details>
 <details><summary>Mes données de cycle sont-elles partagées ?</summary><p>Non. SakinApp n'a ni compte ni serveur pour tes données : ton cycle, ton journal et tes prières restent sur ton téléphone. Pas de publicité, rien n'est revendu.</p></details>
 <details><summary>Sur quels téléphones ?</summary><p>iPhone et Android. Elle est disponible sur l'App Store et sur Google Play.</p></details>
-<details><summary>Les horaires de prière sont-ils fiables ?</summary><p>Ils sont calculés pour ta ville avec la méthode de ta mosquée (France 12°, Ligue islamique mondiale, Umm al-Qura…), et tu peux ajuster chaque prière à la minute près.</p></details>
+<details><summary>Les horaires de prière sont-ils fiables ?</summary><p>Ils sont calculés pour ta ville avec <a href="/horaires-de-priere-et-regles">la méthode de ta mosquée</a> (France 12°, Ligue islamique mondiale, Umm al-Qura…), et tu peux ajuster chaque prière à la minute près.</p></details>
 <details><summary>Est-ce un moyen de contraception ?</summary><p>Non. Les prévisions sont des estimations, et SakinApp ne remplace ni un avis médical ni l'avis d'une personne de science.</p></details>
 <details><summary>Une question, une idée ?</summary><p>Écris-moi à <a href="mailto:contact@studio-lila.fr">contact@studio-lila.fr</a>, je te réponds avec plaisir.</p></details>
 </div></div></section>
