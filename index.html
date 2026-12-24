@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/menu.css">
 <style>
 /* Page d'accueil, version B validée par Lila le 24/12/2026 (fiche A-CODER-site-B, point 0 ; maquette anime/index.html).
-   Page statique : aucun script dans la page (CSP script-src 'self'), seul /menu.js referme le menu du téléphone. */
+   Aucun script dans la page (CSP script-src 'self') : /menu.js referme le menu du téléphone, /barre.js montre la barre du bas après le premier écran. */
 :root{--titreH:#2D2420;--prune:#7A5C28;--prune2:#7A5C28;--bouton:#2D2420;--rose:#F7E8E1;--creme:#FAF6F0;--texte:#2D2420;--doux:#6B5B53;
   --hiver:#A65591;--hiverD:#5C2453;--hiverS:#F6ECF2;--printemps:#14B8A6;--printempsD:#0B6E67;--printempsS:#E7F6F2;
   --ete:#FF8E5E;--eteD:#B24A22;--eteS:#FFF0E8;--automne:#C0354F;--automneD:#8C1F35;--automneS:#F9E8EB;color-scheme:only light}
@@ -259,6 +259,37 @@ footer a:hover{text-decoration:underline}
 .gros-t{font:inherit;color:inherit;margin:0}
 .titre p a,.fct p a,.fct h3 a{color:inherit;text-decoration:underline;text-decoration-color:#C9A96E;text-underline-offset:3px}
 @media(max-width:375px){.stores{--bh:44px}h1{font-size:28px}.sais{gap:4px}.sc{flex-basis:calc((100% - 12px) / 4)}.sc .cc{padding:6px 4px 9px}.sc h3 img{display:none}.enveloppe{padding:0 14px}}
+
+/* ===== Premier écran (24/12, demande de Lila) : le haut prend tout l'écran avant le défilement.
+   Restent la pastille « Pour la femme musulmane », le titre, le chapo, les 2 badges, la photo du printemps et le téléphone ; la suite n'apparaît qu'au défilement. ===== */
+.ouverture .enveloppe{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:36px;padding-bottom:84px}
+h1{text-wrap:balance}
+.lead{margin-bottom:30px}
+.telH{top:50%;transform:translateY(-50%) perspective(1100px) rotateY(-16deg) rotateX(6deg) rotateZ(14deg)}
+.defiler{position:absolute;z-index:3;left:50%;bottom:16px;width:44px;height:44px;margin-left:-22px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--doux);animation:defiler 2.4s ease-in-out infinite}
+.defiler svg{width:24px;height:24px;stroke-width:1.8}
+@keyframes defiler{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(6px);opacity:1}}
+/* La barre du bas : cachée sur le premier écran, elle glisse dès que les badges du haut sortent de l'écran (barre.js) */
+html.js-barre .barreM{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 24px));transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+html.js-barre .barreM.visible{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+@media(prefers-reduced-motion:reduce){.defiler{animation:none;opacity:.8}html.js-barre .barreM{transition:opacity .2s,visibility 0s linear .2s;transform:none}}
+@media(max-width:760px){
+  /* Téléphone : pastille et titre en pleine largeur, le chapo à côté du téléphone, puis les badges ; le tout centré dans l'écran, la flèche dessous */
+  .ouverture .enveloppe{display:grid;grid-template-columns:minmax(0,1fr) 128px;grid-template-areas:"pill pill" "h1 h1" "lead tel" "stores stores";column-gap:20px;align-content:center;
+    min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);padding:24px 20px 76px}
+  .ouverture .txt,.ouverture .haut{display:contents}
+  .pill{grid-area:pill;justify-self:start;position:relative;z-index:2}
+  h1{grid-area:h1;text-wrap:balance;font-size:40px;line-height:1.05;width:auto;margin:16px 0 0;position:relative;z-index:2}
+  .lead{grid-area:lead;align-self:center;font-size:15.5px;line-height:1.5;width:auto;margin:18px 0 0;position:relative;z-index:2}
+  .telH{grid-area:tel;position:relative;left:auto;right:auto;top:auto;align-self:center;justify-self:end;margin:18px -4px 0 0;width:128px;clip-path:none;
+    transform:perspective(900px) rotateY(-10deg) rotateX(3deg) rotateZ(8deg)}
+  .stores{grid-area:stores;margin-top:34px;justify-content:center}
+  .defiler{bottom:14px}
+}
+@media(max-width:375px){
+  .ouverture .enveloppe{grid-template-columns:minmax(0,1fr) 112px;column-gap:16px;padding:20px 14px 72px}
+  h1{font-size:34px}.lead{font-size:14.5px}.telH{width:108px;margin-right:6px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -450,6 +481,7 @@ footer a:hover{text-decoration:underline}
  ]
 }
 </script>
+<script src="/barre.js"></script>
 <script src="/menu.js" defer></script>
 </head>
 <body>
@@ -468,20 +500,17 @@ footer a:hover{text-decoration:underline}
 <main>
 <section class="ouverture" id="haut"><div class="enveloppe">
 <div class="txt"><div class="haut">
-<span class="pill"><img src="/img/medaillons/lune-112.webp" alt="" width="22" height="22">Pour la femme musulmane · iPhone et Android</span>
+<span class="pill"><img src="/img/medaillons/lune-112.webp" alt="" width="22" height="22">Pour la femme musulmane</span>
 <h1>Vis ton cycle en harmonie avec ta foi.</h1>
 <p class="lead">SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.</p>
 </div>
 <div class="stores" id="telecharger"><a class="badge" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener"><img src="/img/badge-app-store-fr.svg" alt="Télécharger dans l'App Store" width="171" height="54"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=com.sakinaap.app" rel="noopener"><img src="/img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="182" height="70"></a></div>
-<ul class="gar">
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Gratuite</li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Sans compte</li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Tes données restent sur ton téléphone</li></ul>
 </div>
 <div class="tel telH"><div class="ecran"><img src="/img/ecran-cycle-105.webp" alt="Le cycle dans SakinApp : la roue des quatre saisons, jour 15, Été" width="480" height="1040" fetchpriority="high"></div></div>
+<a class="defiler" href="#suite" aria-label="Voir la suite"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
 </div></section>
 
-<div class="piliers"><div class="enveloppe">
+<div class="piliers" id="suite"><div class="enveloppe">
 <div class="pi"><span class="tuile t-automne"><img src="/img/medaillons/fleur-112.webp" alt="" width="46" height="46"></span><h2>Comprends ton cycle</h2><p>Suis tes quatre phases, ton énergie et tes ressentis pour mieux comprendre ton corps.</p></div>
 <div class="pi"><span class="tuile t-printemps"><img src="/img/medaillons/tapis-112.webp" alt="" width="46" height="46"></span><h2>Vis ta foi sereinement</h2><p>Horaires de prière, règles de pureté, invocations et repères religieux sourcés.</p></div>
 <div class="pi"><span class="tuile t-hiver"><img src="/img/medaillons/rose-112.webp" alt="" width="46" height="46"></span><h2>Prends soin de toi</h2><p>Des mots doux, des rappels bienveillants et un accompagnement sans culpabilisation.</p></div>
@@ -568,6 +597,6 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
-<a class="barreM" href="#telecharger"><span class="bt"><b>Télécharger SakinApp</b><small>Gratuite · iPhone et Android</small></span><span class="rond" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></span></a>
+<a class="barreM" href="#telecharger"><span class="bt"><b>Télécharger SakinApp</b><small>Gratuite · sans compte</small></span><span class="rond" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></span></a>
 </body>
 </html>
