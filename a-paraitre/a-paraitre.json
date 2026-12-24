@@ -1,0 +1,221 @@
+{
+  "a_paraitre": [
+    {
+      "date": "2026-12-29",
+      "slug": "rattraper-jeunes-avant-ramadan",
+      "fiche": {
+        "slug": "rattraper-jeunes-avant-ramadan",
+        "titre": "Rattraper ses jours de jeûne avant le Ramadan",
+        "resume": "Combien de temps on a, faut-il les enchaîner, et un plan doux pour y arriver, jour après jour.",
+        "saison": "printemps",
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/rattraper-jeunes-avant-ramadan-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/rattraper-jeunes-avant-ramadan-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌿 Ton Printemps · Jeûne",
+        "titre": "Comment rattraper ses jours de jeûne avant le Ramadan ?",
+        "resume": "Combien de temps on a, faut-il les enchaîner, et un plan doux pour y arriver, jour après jour.",
+        "image": "/img/fonds/printemps-600.jpg",
+        "alt": "Fleurs blanches, eucalyptus et carafe d'eau"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Comment rattraper ses jours de jeûne avant le Ramadan ?",
+        "url": "https://sakinaap.com/blog/rattraper-jeunes-avant-ramadan",
+        "datePublished": "2026-12-29T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/printemps.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "slug": "pertes-marron-fin-des-regles",
+      "fiche": {
+        "slug": "pertes-marron-fin-des-regles",
+        "titre": "Pertes marron en fin de règles : prière et jeûne",
+        "resume": "Règles ou pas ? Comment reconnaître la vraie fin de tes règles, et quand reprendre la prière et le jeûne.",
+        "saison": "hiver",
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/pertes-marron-fin-des-regles-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/pertes-marron-fin-des-regles-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌙 Ton Hiver · Pureté",
+        "titre": "Pertes marron à la fin des règles : peut-on prier et jeûner ?",
+        "resume": "Règles ou pas ? Comment reconnaître la vraie fin de tes règles, et quand reprendre la prière et le jeûne.",
+        "image": "/img/fonds/hiver-600.jpg",
+        "alt": "Lavande et fleurs séchées près d'une bougie"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Pertes marron à la fin des règles : peut-on prier et jeûner ?",
+        "url": "https://sakinaap.com/blog/pertes-marron-fin-des-regles",
+        "datePublished": "2027-01-05T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/hiver.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-01-12",
+      "slug": "coran-pendant-les-regles",
+      "fiche": {
+        "slug": "coran-pendant-les-regles",
+        "titre": "Lire le Coran pendant les règles : les avis",
+        "resume": "Toucher, réciter, écouter, téléphone ou traduction : ce que disent les écoles, sans trancher, avec les sources.",
+        "saison": "hiver",
+        "minutes": 7,
+        "couverture": "https://sakinaap.com/img/lectures/coran-pendant-les-regles-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/coran-pendant-les-regles-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌙 Ton Hiver · Ta foi",
+        "titre": "Peut-on lire le Coran pendant les règles ?",
+        "resume": "Toucher, réciter, écouter, téléphone ou traduction : ce que disent les écoles, sans trancher, avec les sources.",
+        "image": "/img/fonds/hiver-600.jpg",
+        "alt": "Lavande et fleurs séchées près d'une bougie"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Peut-on lire le Coran pendant les règles ?",
+        "url": "https://sakinaap.com/blog/coran-pendant-les-regles",
+        "datePublished": "2027-01-12T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/hiver.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-01-19",
+      "slug": "regles-pendant-le-ramadan",
+      "fiche": {
+        "slug": "regles-pendant-le-ramadan",
+        "titre": "Règles pendant le Ramadan : que faire ?",
+        "resume": "Ce qui s'arrête, ce qui reste ouvert, quand reprendre le jeûne et comment rattraper, avec les sources.",
+        "saison": "hiver",
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/regles-pendant-le-ramadan-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/regles-pendant-le-ramadan-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌙 Ton Hiver · Ramadan",
+        "titre": "Règles pendant le Ramadan : que faire, et quand reprendre le jeûne ?",
+        "resume": "Ce qui s'arrête, ce qui reste ouvert, quand reprendre le jeûne et comment rattraper, avec les sources.",
+        "image": "/img/fonds/hiver-600.jpg",
+        "alt": "Lavande et fleurs séchées près d'une bougie"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Règles pendant le Ramadan : que faire, et quand reprendre le jeûne ?",
+        "url": "https://sakinaap.com/blog/regles-pendant-le-ramadan",
+        "datePublished": "2027-01-19T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/hiver.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-01-26",
+      "slug": "jeuner-sans-ghusl-apres-les-regles",
+      "fiche": {
+        "slug": "jeuner-sans-ghusl-apres-les-regles",
+        "titre": "Jeûner sans avoir fait le ghusl après les règles ?",
+        "resume": "Tes règles s'arrêtent dans la nuit, le ghusl attendra le matin : ton jeûne est-il valable ? La réponse, avec les sources.",
+        "saison": "hiver",
+        "minutes": 5,
+        "couverture": "https://sakinaap.com/img/lectures/jeuner-sans-ghusl-apres-les-regles-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/jeuner-sans-ghusl-apres-les-regles-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌙 Ton Hiver · Ramadan",
+        "titre": "Peut-on jeûner sans avoir fait le ghusl après les règles ?",
+        "resume": "Tes règles s'arrêtent dans la nuit, le ghusl attendra le matin : ton jeûne est-il valable ? La réponse, avec les sources.",
+        "image": "/img/fonds/hiver-600.jpg",
+        "alt": "Lavande et fleurs séchées près d'une bougie"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Peut-on jeûner sans avoir fait le ghusl après les règles ?",
+        "url": "https://sakinaap.com/blog/jeuner-sans-ghusl-apres-les-regles",
+        "datePublished": "2027-01-26T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/hiver.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-02-02",
+      "slug": "reprendre-la-priere-apres-les-regles",
+      "fiche": {
+        "slug": "reprendre-la-priere-apres-les-regles",
+        "titre": "Quand reprendre la prière après les règles ?",
+        "resume": "Le signe de la fin, le ghusl, puis la prière du moment et parfois celle d'avant : le retour à la prière, pas à pas.",
+        "saison": "printemps",
+        "minutes": 5,
+        "couverture": "https://sakinaap.com/img/lectures/reprendre-la-priere-apres-les-regles-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/reprendre-la-priere-apres-les-regles-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌿 Ton Printemps · Prière",
+        "titre": "Quand reprendre la prière après les règles ?",
+        "resume": "Le signe de la fin, le ghusl, puis la prière du moment et parfois celle d'avant : le retour à la prière, pas à pas.",
+        "image": "/img/fonds/printemps-600.jpg",
+        "alt": "Fleurs blanches, eucalyptus et carafe d'eau"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Quand reprendre la prière après les règles ?",
+        "url": "https://sakinaap.com/blog/reprendre-la-priere-apres-les-regles",
+        "datePublished": "2027-02-02T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/printemps.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    },
+    {
+      "date": "2027-02-09",
+      "slug": "laylat-al-qadr-pendant-les-regles",
+      "fiche": {
+        "slug": "laylat-al-qadr-pendant-les-regles",
+        "titre": "Laylat al-Qadr pendant les règles",
+        "resume": "Tu ne pries pas, mais la nuit reste à toi : invocations, dhikr, écoute du Coran, aumône. Ce que disent les sources.",
+        "saison": "hiver",
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/laylat-al-qadr-pendant-les-regles-couverture-v2.jpg",
+        "pile": "https://sakinaap.com/img/lectures/laylat-al-qadr-pendant-les-regles-pile-v2.jpg"
+      },
+      "carte": {
+        "surtitre": "🌙 Ton Hiver · Ramadan",
+        "titre": "Laylat al-Qadr pendant les règles : comment vivre les dernières nuits du Ramadan ?",
+        "resume": "Tu ne pries pas, mais la nuit reste à toi : invocations, dhikr, écoute du Coran, aumône. Ce que disent les sources.",
+        "image": "/img/fonds/hiver-600.jpg",
+        "alt": "Lavande et fleurs séchées près d'une bougie"
+      },
+      "blogPost": {
+        "@type": "BlogPosting",
+        "headline": "Laylat al-Qadr pendant les règles : comment vivre les dernières nuits du Ramadan ?",
+        "url": "https://sakinaap.com/blog/laylat-al-qadr-pendant-les-regles",
+        "datePublished": "2027-02-09T07:00:00+01:00",
+        "image": "https://sakinaap.com/img/fonds/hiver.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Lila Himeur"
+        }
+      }
+    }
+  ]
+}

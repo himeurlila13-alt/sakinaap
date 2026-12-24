@@ -1,0 +1,38 @@
+# Publication automatique des Lectures, chaque mardi matin (décision de Lila du 23/12/2026).
+# Le robot de GitHub lance scripts/publier-lectures.mjs ; s'il a publié un article, il enregistre le changement
+# sur main, et Vercel met le site à jour tout seul. Aucune clé ni mot de passe à fournir : il n'utilise que
+# le jeton de GitHub donné à chaque lancement, limité à ce dépôt.
+# Pour l'arrêter : GitHub > Actions > « Publier les Lectures » > « Disable workflow ».
+name: Publier les Lectures
+
+on:
+  schedule:
+    # Mardi 5 h 30 UTC = 6 h 30 à Paris en hiver, 7 h 30 en été. GitHub peut prendre un peu de retard.
+    - cron: '30 5 * * 2'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-lectures
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publier les articles dont la date est arrivée
+        run: node scripts/publier-lectures.mjs
+      - name: Enregistrer sur main
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Rien à publier."; exit 0; fi
+          git config user.name "Publication des Lectures"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blog a-paraitre sitemap.xml
+          git commit -m "Lectures : publication du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          git push
