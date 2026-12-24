@@ -7,159 +7,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SakinApp · Application de cycle et de prière pour la femme musulmane</title>
 <meta name="description" content="SakinApp, l'application des femmes musulmanes : ton cycle en 4 saisons, tes règles et ta prière, le ghusl pas à pas, les 99 noms d'Allah. Gratuite, sans compte, sur iPhone et Android.">
-<meta name="theme-color" content="#5C2453">
+<meta name="theme-color" content="#F4F8F5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/logo-rose-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/logo-rose-180.png">
 <link rel="canonical" href="https://sakinaap.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SakinApp · Tes hauts et tes bas ont un sens">
-<meta property="og:description" content="Ton cycle a 4 saisons. SakinApp t'aide à les connaître, à vivre ta prière au fil du mois et à garder Allah au cœur de tes journées.">
+<meta property="og:title" content="SakinApp · Les jours sans élan, tu ne t'en veux plus">
+<meta property="og:description" content="SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.">
 <meta property="og:image" content="https://sakinaap.com/img/fonds/ete.jpg">
 <meta property="og:url" content="https://sakinaap.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --creme: #FAF6F0; --carte: #FFFFFF; --encre: #2D2420; --gris: #6B5B53; --sable: #E8DDD0; --or: #9A7A3E; --filet: rgba(201,169,110,.5);
-    --hiver: #A65591; --hiver-f: #5C2453; --printemps: #14B8A6; --printemps-f: #0B6E67;
-    --ete: #FF8E5E; --ete-f: #C2552B; --automne: #C0354F; --automne-f: #8C1F35;
-    --voile: 250,246,240;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --creme: #1A1513; --carte: #241D1A; --encre: #F3ECE4; --gris: #B9A99E; --sable: #3A302A; --or: #D9B97A; --hiver: #D08DBE; --filet: rgba(201,169,110,.35); --voile: 26,21,19; }
-  }
+  /* Version B « La carte de saison » (fiche A-CODER-site-B, 24/12/2026). La page prend la couleur de la saison qu'on traverse. */
+  :root { --main: #14B8A6; --dark: #0B6E67; --soft: #E7F6F2; --fond: #F4F8F5; --encre: #2E2420; --gris: #5A4A43; color-scheme: light; }
+  body[data-s="hiver"] { --main: #A65591; --dark: #5C2453; --soft: #F6ECF2; --fond: #FAF3F6; }
+  body[data-s="printemps"] { --main: #14B8A6; --dark: #0B6E67; --soft: #E7F6F2; --fond: #F4F8F5; }
+  body[data-s="ete"] { --main: #FF8E5E; --dark: #B24A22; --soft: #FFF0E8; --fond: #FCF5EF; }
+  body[data-s="automne"] { --main: #C0354F; --dark: #8C1F35; --soft: #F9E8EB; --fond: #FAF3F2; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--creme); color: var(--encre); font: 17px/1.6 "DM Sans", system-ui, sans-serif; }
-  img { max-width: 100%; display: block; }
+  body { margin: 0; font: 17px/1.6 "DM Sans", system-ui, sans-serif; color: var(--encre); background: var(--fond); transition: background-color 1.2s ease; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3 { font-family: Lora, Georgia, serif; font-weight: 600; margin: 0; }
+  h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--dark); transition: color 1.2s ease; }
+  img { max-width: 100%; }
   a { color: inherit; }
-  .enveloppe { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .enveloppe { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  .barre { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 18px 20px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .logo img { width: 40px; height: 40px; border-radius: 10px; }
-  .logo span { font-family: "Dancing Script", cursive; font-size: 30px; color: var(--hiver); }
-  /* Menu en pastilles. Blog et Fiches offertes (pages à part) sont un peu plus marquées. */
-  .barre nav { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
-  .barre nav a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--filet); background: rgba(var(--voile),.7); color: var(--encre); text-decoration: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(92,36,83,.06); }
-  .barre nav a:hover { background: var(--carte); border-color: var(--hiver); }
-  .barre nav a.pastille { color: var(--hiver-f); font-weight: 600; border-color: rgba(166,85,145,.45); }
-  @media (prefers-color-scheme: dark) { .barre nav a.pastille { color: var(--hiver); } }
-  /* Tablette et téléphone : les pastilles passent sous le logo, Blog et Fiches offertes en premier. */
-  @media (max-width: 900px) {
-    .barre { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
-    .barre nav { order: 2; width: 100%; flex-wrap: wrap; gap: 6px; font-size: 13.5px; }
-    .barre nav a { padding: 6px 12px; }
-    .barre nav a.pastille { order: -1; }
-    .logo { gap: 8px; }
-    .logo span { font-size: 24px; }
-  }
+  /* Le menu commun garde sa forme ; sur cette page il reste clair et son bouton prend la couleur de la saison. */
+  .menu-site { --m-creme: 255,255,255; --m-encre: #2D2420; --m-rose: #A65591; --m-rose-f: #5C2453; --m-or: #C9A96E; }
+  .menu-site .menu-btn, .menu-site .menu-btn:hover { background: var(--dark); box-shadow: none; transition: background-color 1.2s ease; }
+  .menu-panneau a { font-family: Lora, Georgia, serif; }
 
-  /* Ouverture : la photo de l'été en fond, sous un voile crème qui porte le texte. */
-  .ouverture { position: relative; overflow: hidden; background: url(/img/fonds/ete.jpg) right center / cover no-repeat; }
-  .ouverture::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--voile)) 0%, rgba(var(--voile),.92) 40%, rgba(var(--voile),.35) 72%, rgba(var(--voile),.08) 100%); }
-  .ouverture::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(var(--voile),0), rgb(var(--voile))); }
-  .ouverture .enveloppe { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 120px; padding-bottom: 70px; }
-  /* Surtitre en pastille : texte prune foncé sur rose très clair (contraste 9,7:1). */
-  .surtitre { display: inline-block; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 1px; text-transform: uppercase; color: var(--hiver-f); background: #F6E9F2; border: 1px solid rgba(166,85,145,.28); border-radius: 999px; padding: 7px 16px; margin: 0 0 16px; }
-  @media (prefers-color-scheme: dark) { .surtitre { color: #F6D9EC; background: #3A2434; border-color: rgba(208,141,190,.35); } }
-  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(40px, 6vw, 64px); line-height: 1.06; margin: 0 0 18px; }
-  h1 em, h2 em { color: var(--hiver); }
-  .chapo { font-size: 19px; color: var(--gris); margin: 0 0 28px; max-width: 32em; }
+  .pastille { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid rgba(0,0,0,.08); color: var(--dark); font-weight: 600; font-size: 14px; line-height: 1.3; padding: 7px 14px; border-radius: 999px; margin: 0; transition: color 1.2s ease; }
+  .pastille i { width: 8px; height: 8px; border-radius: 50%; background: var(--main); flex: none; transition: background-color 1.2s ease; }
+  h1 { font-size: 52px; line-height: 1.08; letter-spacing: -.5px; margin-top: 18px; }
+  h1 .l1 { white-space: nowrap; }
+  h1 em { display: block; }
+  .chapo { font-size: 18.5px; line-height: 1.6; color: var(--gris); margin: 18px 0 26px; max-width: 500px; }
   .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px; background: var(--encre); color: var(--creme); text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.2; text-align: left; }
-  .store small { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 14px; background: #1F1715; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.2; min-width: 170px; transition: transform .25s; }
+  .store:hover { transform: translateY(-2px); }
+  .store small { display: block; font-weight: 400; font-size: 11px; opacity: .85; }
   .store svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
-  .store[aria-disabled="true"] { background: rgba(var(--voile),.7); color: var(--encre); border: 1px solid var(--filet); cursor: default; }
-  .rassurant { margin: 18px 0 0; font-size: 14px; color: var(--gris); }
-  .telephone { justify-self: center; width: min(310px, 78vw); height: auto; border-radius: 40px; border: 6px solid #fff; box-shadow: 0 30px 70px -24px rgba(92,36,83,.5); }
-  @media (max-width: 860px) {
-    .ouverture { background-position: 30% top; background-size: auto 470px; }
-    .ouverture::before { background: linear-gradient(180deg, rgba(var(--voile),.1) 0%, rgba(var(--voile),.5) 240px, rgb(var(--voile)) 430px); }
-    .ouverture .enveloppe { grid-template-columns: 1fr; text-align: center; padding-top: 250px; gap: 34px; }
-    .chapo { margin-inline: auto; } .boutons { justify-content: center; }
-    .surtitre { border-radius: 18px; padding: 7px 14px; }
-    .telephone { width: min(270px, 70vw); aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; border-radius: 30px; }
-  }
+  .rassurant { font-size: 14px; color: #7A6A62; margin: 14px 0 0; }
+  .med { border-radius: 50%; display: block; }
 
-  section { padding: 70px 0; }
-  h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; margin: 0 0 14px; }
-  .intro { color: var(--gris); max-width: 40em; margin: 0 0 34px; }
-  .medaillon { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--carte); box-shadow: 0 6px 16px -8px rgba(45,36,32,.4); }
+  /* Le haut : la carte de saison */
+  .ouverture { padding: 30px 0 20px; }
+  .carte-saison { position: relative; background: #fff; border-radius: 34px; box-shadow: 0 20px 60px rgba(46,36,32,.10); }
+  .bandeau { height: 240px; border-radius: 34px 34px 0 0; background: url(/img/fonds/printemps-600.jpg) center / cover; position: relative; overflow: hidden; }
+  .bandeau::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 35%, #fff 100%); }
+  .int { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; padding: 0 56px 50px; margin-top: -80px; position: relative; }
+  .medS { position: absolute; left: 56px; top: -42px; width: 88px; height: 88px; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.1); z-index: 3; }
+  .txt { padding-top: 58px; }
 
-  /* Les saisons : une carte photo par saison, son médaillon posé à cheval. */
-  .saisons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .saison { background: var(--carte); border: 1px solid var(--filet); border-radius: 24px; overflow: hidden; }
-  .saison .photo { aspect-ratio: 3 / 2; background-size: cover; background-position: center; }
-  .saison .corps { padding: 0 20px 22px; }
-  .saison .medaillon { margin-top: -34px; margin-bottom: 8px; position: relative; }
-  .saison b { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 23px; display: block; }
-  .saison span { font-size: 15px; color: var(--gris); }
-  .t-hiver b { color: var(--hiver); } .t-printemps b { color: var(--printemps-f); } .t-ete b { color: var(--ete-f); } .t-automne b { color: var(--automne); }
-  @media (prefers-color-scheme: dark) { .t-printemps b { color: var(--printemps); } .t-ete b { color: var(--ete); } }
-  @media (max-width: 920px) { .saisons { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .saisons { grid-template-columns: 1fr; } }
+  /* Le téléphone, sobre : cadre fin, liseré clair, ombre douce. Le même sert partout. */
+  .scene { perspective: 1400px; margin: -170px auto 40px; position: relative; z-index: 2; display: flex; justify-content: center; width: max-content; }
+  .tel { position: relative; aspect-ratio: 600 / 1301; padding: 5px; border-radius: 42px; background: #1d1917; box-shadow: 0 0 0 1px #d8cfc5, 0 30px 60px -18px rgba(46,36,32,.34), 0 12px 26px -8px rgba(46,36,32,.14); }
+  .tel .ecran { position: absolute; inset: 5px; border-radius: 37px; overflow: hidden; background: #FAF6F0; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .ecran > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+  .ecran > img.on { opacity: 1; }
+  .ilot { position: absolute; top: calc(5px + 2%); left: 50%; transform: translateX(-50%); width: 28%; height: 3.2%; border-radius: 20px; background: #0b0a0a; z-index: 3; }
+  .reflet { position: absolute; inset: 5px; border-radius: 37px; z-index: 2; background: linear-gradient(125deg, rgba(255,255,255,.16) 0, rgba(255,255,255,0) 34%); pointer-events: none; }
+  .tel3d { width: 250px; transform: rotateY(var(--ry, -9deg)) rotateX(var(--rx, 4deg)) rotateZ(var(--rz, 1deg)); transition: transform .6s cubic-bezier(.2,.7,.2,1); will-change: transform; }
 
-  .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .carte { background: var(--carte); border: 1px solid var(--filet); border-radius: 24px; padding: 24px; }
-  .carte h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 20px; margin: 14px 0 6px; }
-  .carte p { margin: 0; color: var(--gris); font-size: 15.5px; }
-  .carte .medaillon { width: 56px; height: 56px; }
-  @media (max-width: 860px) { .grille { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .grille { grid-template-columns: 1fr; } }
+  /* Les trois étiquettes posées sur le téléphone, une par une */
+  .bulles { position: absolute; inset: 0; pointer-events: none; }
+  .bulle { position: absolute; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.95); border-radius: 16px; padding: 9px 14px 9px 9px; box-shadow: 0 10px 30px rgba(46,36,32,.14); font-size: 13.5px; font-weight: 600; white-space: nowrap; z-index: 4; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .js .bulle { opacity: 0; transform: translateY(12px) scale(.96); }
+  .js .bulle.on { opacity: 1; transform: none; }
+  .bulle img { width: 30px; height: 30px; border-radius: 50%; }
+  .b1 { left: -130px; top: 20%; } .b2 { right: -120px; top: 45%; } .b3 { left: -110px; top: 70%; }
 
-  .captures { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 22px; }
-  .captures figure { margin: 0; flex: 0 0 auto; width: 230px; scroll-snap-align: center; text-align: center; }
-  .captures img { width: 100%; height: auto; border-radius: 28px; border: 5px solid #fff; box-shadow: 0 18px 36px -20px rgba(45,36,32,.55); }
-  .captures figcaption { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--gris); font-size: 15px; margin-top: 10px; }
+  section { padding: 84px 0; }
+  .titre { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+  .titre h2 { font-size: 40px; line-height: 1.15; }
+  .titre p { color: #6B5B53; font-size: 17px; line-height: 1.6; margin: 12px 0 0; }
 
-  /* Confiance : la photo de l'onglet Âme, sous un voile prune. */
-  .confiance { position: relative; overflow: hidden; color: #fff; border-radius: 32px; padding: 54px 40px; background: url(/img/fonds/ame.jpg) center / cover; }
-  .confiance::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(92,36,83,.94) 0%, rgba(92,36,83,.84) 55%, rgba(166,85,145,.6) 100%); }
-  .confiance > * { position: relative; }
-  .confiance h2 em { color: #F6D9EC; }
-  .confiance .intro { color: rgba(255,255,255,.88); }
-  .confiance ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
-  .confiance li { padding-left: 28px; position: relative; }
-  .confiance li::before { content: "✦"; position: absolute; left: 0; color: #F2D29B; }
-  @media (max-width: 640px) { .confiance { padding: 38px 22px; } .confiance ul { grid-template-columns: 1fr; } }
+  /* Un par un : caché seulement si le script tourne */
+  .js .rev { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rev.vu { opacity: 1; transform: none; }
 
-  .avis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .avis blockquote { margin: 0; }
-  .avis p { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.55; margin: 0 0 14px; color: var(--encre); }
-  .avis cite { font-style: normal; font-weight: 600; color: var(--hiver); font-size: 15px; }
-  .etoiles { color: var(--or); letter-spacing: 2px; font-size: 14px; margin-bottom: 8px; }
-  @media (max-width: 820px) { .avis { grid-template-columns: 1fr; } }
+  /* Avis */
+  .avis { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .avis blockquote { margin: 0; background: #fff; border-radius: 22px; padding: 26px 28px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .avis p { font-family: Lora, Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.6; color: #3A2E2A; margin: 0; }
+  .avis cite { display: block; font-style: normal; font-weight: 600; font-size: 14px; color: var(--dark); margin-top: 14px; transition: color 1.2s ease; }
+  .etoiles { color: var(--main); letter-spacing: 2px; font-size: 14px; margin-bottom: 8px; transition: color 1.2s ease; }
 
-  details { background: var(--carte); border: 1px solid var(--filet); border-radius: 18px; padding: 16px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--gris); margin: 10px 0 0; }
+  /* Saisons */
+  .saisons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .saison { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); transition: opacity .7s, transform .7s, box-shadow .6s; }
+  .saison .photo { height: 120px; background-size: cover; background-position: center; position: relative; }
+  .saison .med { position: absolute; left: 18px; bottom: -26px; width: 52px; height: 52px; border: 3px solid #fff; transition: transform .6s; }
+  .saison .corps { padding: 36px 20px 22px; }
+  .saison h3 { font-size: 21px; margin-bottom: 6px; }
+  .saison p { margin: 0; font-size: 15px; line-height: 1.55; color: #4A3C36; }
+  .saison.actif { box-shadow: 0 0 0 2px var(--main), 0 14px 34px rgba(46,36,32,.12); }
+  .saison.actif .med { transform: scale(1.12); }
 
-  /* Dernier appel : la photo du printemps, sous un voile crème. */
-  .appel { position: relative; overflow: hidden; text-align: center; padding: 90px 20px 70px; margin-top: 30px; background: url(/img/fonds/printemps.jpg) center / cover; }
-  .appel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--voile)) 0%, rgba(var(--voile),.7) 35%, rgba(var(--voile),.84) 100%); }
-  .appel > * { position: relative; }
-  .appel .boutons { justify-content: center; }
-  .appel .intro { margin-inline: auto; }
-  .appel .medaillons { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
-  .appel .medaillons img { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--carte); }
-  .citation { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--gris); margin: 28px auto 0; max-width: 34em; }
-  footer { border-top: 1px solid var(--sable); padding: 28px 0 40px; font-size: 14px; color: var(--gris); }
+  /* Fonctions et captures : sur ordinateur, le téléphone reste fixe et change d'écran à chaque fonction */
+  .fus { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 56px; align-items: start; max-width: 1000px; margin: 0 auto; }
+  .liste { background: #fff; border-radius: 30px; padding: 10px 34px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .liste > div { display: grid; grid-template-columns: 56px 1fr; gap: 4px 18px; padding: 36px 0; border-top: 1px solid #F1E9E1; align-items: start; transition: opacity .5s ease; }
+  .liste > div:first-child { border: 0; }
+  .liste .med { grid-row: span 2; width: 56px; height: 56px; }
+  .liste h3 { font-size: 19px; margin-top: 4px; transition: color .5s ease; }
+  .liste p { margin: 0; color: var(--gris); line-height: 1.6; font-size: 15.5px; }
+  .liste > div.actif h3 { color: var(--dark); }
+  .cote { position: sticky; top: 110px; display: flex; justify-content: center; }
+  .telf { width: 250px; }
+  .capm { display: none; }
+
+  /* Confiance */
+  .confiance { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; max-width: 900px; margin: 0 auto; background: var(--soft); border-radius: 30px; padding: 34px 40px; list-style: none; transition: background-color 1.2s ease; }
+  .confiance li { display: flex; gap: 12px; font-size: 16.5px; line-height: 1.55; color: #4A3C36; }
+  .confiance li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #C9A96E; margin-top: 8px; }
+
+  /* Questions : les details restent, avec un rond + qui tourne en × */
+  .faq { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 6px 26px; }
+  .faq details { border-top: 1px solid #F1E9E1; padding: 18px 0; }
+  .faq details:first-child { border-top: 0; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: Lora, Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.35; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--dark); display: flex; align-items: center; justify-content: center; font-family: "DM Sans", sans-serif; font-size: 18px; transition: transform .3s, background-color 1.2s ease, color 1.2s ease; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { color: var(--gris); line-height: 1.65; margin: 12px 0 2px; }
+
+  /* Fin */
+  .fin { text-align: center; }
+  .fin h2 { font-size: 42px; }
+  .fin .boutons { justify-content: center; margin-top: 24px; }
+  .fin .rassurant { font-size: 16px; }
+  .citation { font-family: Lora, Georgia, serif; font-style: italic; color: #6B5B53; margin: 30px auto 0; max-width: 34em; }
+  .roue { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+  .roue img { width: 52px; height: 52px; border-radius: 50%; opacity: .4; filter: saturate(.4); transition: all .8s ease; border: 3px solid transparent; }
+  .roue img.on { opacity: 1; filter: none; transform: scale(1.15); border-color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+
+  footer { border-top: 1px solid rgba(46,36,32,.1); padding: 28px 0 40px; font-size: 14px; color: #7A6A62; }
   footer .enveloppe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   footer a { text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
-  /* Flèche pour remonter (sans script : la CSP les interdit). Elle apparaît après un peu de défilement là où le navigateur le permet. */
-  .remonter { position: fixed; right: 18px; bottom: 18px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--carte); border: 1px solid var(--filet); color: var(--hiver-f); text-decoration: none; box-shadow: 0 6px 18px rgba(92,36,83,.16); }
-  .remonter:hover { border-color: var(--hiver); }
+  .remonter { position: fixed; right: 18px; bottom: 18px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid rgba(201,169,110,.5); color: var(--dark); text-decoration: none; box-shadow: 0 6px 18px rgba(46,36,32,.16); }
   .remonter svg { width: 20px; height: 20px; }
-  @media (prefers-color-scheme: dark) { .remonter { color: var(--hiver); } }
   @supports (animation-timeline: scroll()) {
     .remonter { animation: apparaitre linear both; animation-timeline: scroll(root); animation-range: 0 400px; }
     @keyframes apparaitre { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  }
+
+  /* Barre du bas (téléphone) : la roue et Télécharger, toujours à portée */
+  .barre-bas { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: none; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; padding: 7px 7px 7px 12px; box-shadow: 0 10px 30px rgba(46,36,32,.18); transform: translateY(calc(120% + 20px + env(safe-area-inset-bottom))); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .barre-bas.on { transform: none; }
+  .barre-bas .roue { margin: 0; gap: 6px; }
+  .barre-bas .roue img { width: 30px; height: 30px; border-width: 2px; }
+  .barre-bas .roue img.on { transform: none; }
+  .barre-bas a { background: var(--dark); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background-color 1.2s ease; }
+
+  /* Tablette : le téléphone reste à côté du texte, plus petit */
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .int { padding: 0 34px 40px; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); }
+    .medS { left: 34px; }
+    h1 { font-size: 42px; } h1 .l1 { white-space: normal; }
+    .tel3d { width: 200px; }
+    .fus { grid-template-columns: minmax(0,1fr) 220px; gap: 30px; } .telf { width: 210px; }
+    .b1 { left: -90px; } .b2 { right: -70px; } .b3 { left: -80px; }
+    .saisons { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 761px) { .fus .liste > div.vu:not(.actif) { opacity: .45; } }
+
+  @media (max-width: 760px) {
+    .barre-bas { display: flex; }
+    .remonter { display: none; }
+    .enveloppe { padding: 0 16px; }
+    .ouverture { padding: 14px 0; }
+    .bandeau { height: 160px; border-radius: 28px 28px 0 0; }
+    .carte-saison { border-radius: 28px; }
+    .int { grid-template-columns: minmax(0,1fr); padding: 0 20px 30px; margin-top: -40px; }
+    .medS { left: 22px; top: -32px; width: 62px; height: 62px; }
+    .txt { padding-top: 42px; }
+    h1 { font-size: clamp(28px, 8.6vw, 34px); } h1 .l1 { white-space: normal; }
+    .pastille { font-size: 12.5px; padding: 6px 12px; gap: 6px; }
+    .chapo { font-size: 16.5px; }
+    .boutons { gap: 10px; }
+    .store { min-width: 0; flex: 1; padding: 9px 14px; font-size: 15px; }
+    .scene { margin: 30px auto 10px; }
+    .tel3d { width: min(62vw, 230px); }
+    .tel { padding: 4px; border-radius: 36px; } .tel .ecran, .reflet { inset: 4px; border-radius: 32px; } .ilot { top: calc(4px + 2%); }
+    .bulle { font-size: 12px; padding: 6px 11px 6px 6px; } .bulle img { width: 24px; height: 24px; }
+    .b1 { left: -30px; top: 18%; } .b2 { right: -30px; top: 46%; } .b3 { left: -24px; top: 72%; }
+    section { padding: 56px 0; }
+    .titre h2 { font-size: 29px; }
+    .saisons { grid-template-columns: 1fr; gap: 12px; }
+    .saison .photo { height: 110px; } .saison .corps { padding: 30px 14px 16px; } .saison h3 { font-size: 18px; } .saison p { font-size: 14px; }
+    .fus { display: block; } .cote { display: none; }
+    .liste { padding: 4px 18px; } .fus .liste > div { padding: 26px 0; }
+    .capm { display: flex; justify-content: center; grid-column: 1 / -1; margin: 4px 0 18px; }
+    .telm { width: min(52vw, 200px); border-radius: 30px; } .telm .ecran { border-radius: 26px; }
+    .confiance, .avis { grid-template-columns: 1fr; } .confiance { padding: 24px; }
+    .faq { padding: 4px 18px; } .faq summary { font-size: 16.5px; }
+    .fin h2 { font-size: 32px; }
+    footer { padding-bottom: 110px; }
+  }
+  @media (max-width: 380px) { .pastille { font-size: 12px; } .store { padding: 8px 11px; font-size: 14px; } .enveloppe { padding: 0 12px; } .int { padding: 0 16px 26px; } }
+  /* Réglage « réduire les animations » : tout est là, sans mouvement */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .rev, .js .bulle { opacity: 1; transform: none; }
+    .tel3d { transform: none; }
   }
   </style>
 <script type="application/ld+json">
@@ -194,12 +254,13 @@
    ],
    "image": "https://sakinaap.com/img/fonds/ete.jpg",
    "screenshot": [
-    "https://sakinaap.com/img/app-1-accueil.jpg",
-    "https://sakinaap.com/img/app-2-humeur.jpg",
-    "https://sakinaap.com/img/app-3-cycle.jpg",
-    "https://sakinaap.com/img/app-4-prieres.jpg",
-    "https://sakinaap.com/img/app-6-partage.jpg",
-    "https://sakinaap.com/img/app-7-noms.jpg"
+    "https://sakinaap.com/img/app-1-accueil-b39.jpg",
+    "https://sakinaap.com/img/app-2-humeur-b39.jpg",
+    "https://sakinaap.com/img/app-3-cycle-b39.jpg",
+    "https://sakinaap.com/img/app-4-prieres-b39.jpg",
+    "https://sakinaap.com/img/app-5-purete-b39.jpg",
+    "https://sakinaap.com/img/app-6-partage-b39.jpg",
+    "https://sakinaap.com/img/app-7-noms-b39.jpg"
    ],
    "featureList": [
     "Suivi du cycle en quatre saisons (Hiver, Printemps, Été, Automne)",
@@ -353,8 +414,9 @@
 </script>
 <link rel="stylesheet" href="/menu.css">
 <script src="/menu.js" defer></script>
+<script src="/accueil.js"></script>
 </head>
-<body>
+<body data-s="printemps">
 
 <header class="menu-site">
   <div class="menu-int">
@@ -368,14 +430,18 @@
 </header>
 
 <main>
-  <div class="ouverture">
+  <div class="ouverture" data-saison="printemps">
     <div class="enveloppe">
-      <div>
-        <p class="surtitre">Pour la femme musulmane · iPhone et Android</p>
-        <h1>Tes hauts et tes bas <em>ont un sens.</em></h1>
-        <p class="chapo">SakinApp est la compagne de tout ton cycle : tu connais ta saison du jour, ta prière suit tes règles, et chaque matin un mot doux te ramène vers Allah.</p>
-        <div class="boutons">
-        <a class="store" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener">
+      <div class="carte-saison">
+        <div class="bandeau"></div>
+        <div class="int">
+          <img class="med medS" src="/img/medaillons/pousse.png" width="88" height="88" alt="">
+          <div class="txt">
+            <p class="pastille"><i></i>Pour la femme musulmane · iPhone et Android</p>
+            <h1><span class="l1">Les jours sans élan,</span> <em>tu ne t'en veux plus.</em></h1>
+            <p class="chapo">SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.</p>
+            <div class="boutons">
+            <a class="store" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
           <span><small>Télécharger sur</small>l'App Store</span>
         </a>
@@ -383,92 +449,34 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.1 6.3c-.4.2-.8.3-1.1.2l9.5-9.3zm3.9-3.2 3 1.7c.9.5.9 1.3 0 1.8l-3.1 1.8-3-3 3.1-2.3zM5.8 1.8c.3 0 .7 0 1.1.3l11.1 6.3-2.7 2.8L5.8 1.8z"/></svg>
           <span><small>Disponible sur</small>Google Play</span>
         </a>
+            </div>
+            <p class="rassurant">Gratuite · sans compte · tes données restent sur ton téléphone</p>
+          </div>
+          <div>
+            <div class="scene">
+              <div class="tel tel3d" id="tel"><div class="ecran"><img class="on" src="/img/app-1-accueil-b39.jpg" alt="L'accueil de SakinApp : la saison du jour, la prochaine prière et le mot du jour" width="600" height="1301"></div><div class="reflet"></div><div class="ilot"></div></div>
+              <div class="bulles" aria-hidden="true">
+                <div class="bulle b1"><img src="/img/medaillons/pousse.png" alt="">Jour 9 · ton Printemps</div>
+                <div class="bulle b2"><img src="/img/medaillons/fleur.png" alt="">Ton mot du jour est prêt</div>
+                <div class="bulle b3"><img src="/img/medaillons/tapis.png" alt="">'Asr · 14:18</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="rassurant">Gratuite · sans compte · tes données restent sur ton téléphone</p>
       </div>
-      <img class="telephone" src="/img/app-1-accueil.jpg" alt="L'accueil de SakinApp : la photo de la saison, un mot doux et une invocation" width="600" height="1301">
     </div>
   </div>
 
-  <section id="saisons">
+  <section data-saison="printemps" style="padding-top:40px">
     <div class="enveloppe">
-      <h2>Ton cycle a <em>quatre saisons</em></h2>
-      <p class="intro">Chaque phase a son énergie. SakinApp t'aide à comprendre la tienne, et ses couleurs changent avec toi, jour après jour.</p>
-      <div class="saisons">
-        <div class="saison t-hiver">
-          <div class="photo" style="background-image:url(/img/fonds/hiver-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/lune.png" alt="" width="64" height="64"><b>Hiver</b><span>Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span></div>
-        </div>
-        <div class="saison t-printemps">
-          <div class="photo" style="background-image:url(/img/fonds/printemps-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/pousse.png" alt="" width="64" height="64"><b>Printemps</b><span>L'énergie remonte : le moment de reprendre ton élan.</span></div>
-        </div>
-        <div class="saison t-ete">
-          <div class="photo" style="background-image:url(/img/fonds/ete-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/soleil.png" alt="" width="64" height="64"><b>Été</b><span>Ton pic d'énergie : bouger, partager, rayonner.</span></div>
-        </div>
-        <div class="saison t-automne">
-          <div class="photo" style="background-image:url(/img/fonds/automne-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/feuille.png" alt="" width="64" height="64"><b>Automne</b><span>On ralentit, on écoute son corps, on se prépare.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="appli" style="padding-top:20px">
-    <div class="enveloppe">
-      <h2>Tout ce qu'il te faut, <em>au même endroit</em></h2>
-      <p class="intro">Pensée pour la femme musulmane, avec des repères religieux sourcés et un ton doux, jamais de reproche.</p>
-      <div class="grille">
-        <div class="carte"><img class="medaillon" src="/img/medaillons/fleur.png" alt="" width="56" height="56"><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/tapis.png" alt="" width="56" height="56"><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. Pendant tes règles, les prières se mettent en pause.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/lune.png" alt="" width="56" height="56"><h3>Ton cycle, simplement</h3><p>Calendrier, flux, ressentis et notes. Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/goutte.png" alt="" width="56" height="56"><h3>Pureté et jeûnes</h3><p>Le ghusl expliqué pas à pas avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/chapelet.png" alt="" width="56" height="56"><h3>Les 99 noms d'Allah</h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/rose.png" alt="" width="56" height="56"><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-label="Aperçu de SakinApp" style="padding-top:0">
-    <div class="enveloppe">
-      <div class="captures">
-        <figure><img src="/img/app-1-accueil.jpg" alt="L'accueil de SakinApp" width="600" height="1301" loading="lazy"><figcaption>Ton accueil du jour</figcaption></figure>
-        <figure><img src="/img/app-2-humeur.jpg" alt="Le questionnaire d'humeur du matin" width="600" height="1301" loading="lazy"><figcaption>Comment tu te sens ?</figcaption></figure>
-        <figure><img src="/img/app-3-cycle.jpg" alt="Le calendrier du cycle" width="600" height="1301" loading="lazy"><figcaption>Ton calendrier</figcaption></figure>
-        <figure><img src="/img/app-4-prieres.jpg" alt="Les horaires de prière du jour" width="600" height="1301" loading="lazy"><figcaption>Tes prières</figcaption></figure>
-        <figure><img src="/img/app-6-partage.jpg" alt="Une invocation à partager en carte" width="600" height="1301" loading="lazy"><figcaption>Une carte à partager</figcaption></figure>
-        <figure><img src="/img/app-7-noms.jpg" alt="La mémorisation des 99 noms d'Allah" width="600" height="1301" loading="lazy"><figcaption>Les 99 noms</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="confiance">
-    <div class="enveloppe">
-      <div class="confiance">
-        <h2>Tes données <em>t'appartiennent</em></h2>
-        <p class="intro">Ton cycle, c'est intime. SakinApp a été construite pour que rien ne sorte de ton téléphone.</p>
-        <ul>
-          <li>Pas de compte, pas de serveur : tout reste sur ton téléphone.</li>
-          <li>Pas de publicité, pas de traceur, rien n'est revendu.</li>
-          <li>Une sauvegarde que tu exportes toi-même, quand tu veux.</li>
-          <li>Des repères religieux sourcés (Coran, Bukhari, Muslim…), et les divergences entre savants signalées.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="enveloppe">
-      <h2>Elles ont testé <em>SakinApp</em></h2>
-      <p class="intro">Les mots de sœurs qui ont essayé la première version de SakinApp.</p>
+      <div class="titre rev"><h2>Elles ont testé <em>SakinApp</em></h2><p>Les mots de sœurs qui ont essayé la première version de SakinApp.</p></div>
       <div class="avis">
-        <blockquote class="carte">
+        <blockquote class="rev">
           <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍 »</p>
           <cite>Aya, 21 ans</cite>
         </blockquote>
-        <blockquote class="carte">
+        <blockquote class="rev">
           <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien »</p>
           <cite>Lisa, 33 ans</cite>
@@ -477,30 +485,76 @@
     </div>
   </section>
 
-  <section id="questions">
+  <section id="saisons">
     <div class="enveloppe">
-      <h2>Tes <em>questions</em></h2>
-      <details><summary>Quelle application pour suivre ses règles quand on est musulmane ?</summary><p>SakinApp est une application gratuite pour iPhone et Android, pensée pour les femmes musulmanes. Elle accompagne tout ton cycle en quatre saisons, met tes prières en pause pendant tes règles, t'explique le ghusl pas à pas et compte tes jours de jeûne à rattraper. Sans compte : tes données restent sur ton téléphone.</p></details>
-      <details><summary>Qu'est-ce que les quatre saisons du cycle ?</summary><p>SakinApp donne à chaque phase du cycle le nom d'une saison : l'Hiver pour les règles (repos et douceur), le Printemps quand l'énergie remonte, l'Été pour le pic d'énergie, l'Automne quand tout ralentit. Connaître sa saison aide à comprendre ses hauts et ses bas, sans culpabiliser.</p></details>
-      <details><summary>Comment savoir quand faire le ghusl après les règles ?</summary><p>Le Coran parle du temps des règles, puis du moment où la femme se purifie (Coran 2:222). Pour savoir que les règles sont finies, Aïcha répondait aux femmes : « Ne vous pressez pas, jusqu'à voir les pertes blanches » (al-Muwatta' 2/97) ; pour celles qui n'ont pas ces pertes, les savants retiennent une sécheresse complète. Dans SakinApp, tu confirmes toi-même la fin de tes règles, puis le ghusl t'est expliqué pas à pas.</p></details>
-      <details><summary>Doit-on rattraper les prières manquées pendant les règles ?</summary><p>Non. Aïcha rapporte qu'on ordonnait aux femmes de rattraper le jeûne, mais pas la prière (Muslim 335 ; al-Bukhari 321). SakinApp met tes prières en pause pendant tes règles et compte tes jours de jeûne à rattraper.</p></details>
-      <details><summary>Peut-on faire du dhikr et des invocations pendant les règles ?</summary><p>Oui. Allah promet un pardon et une énorme récompense aux hommes et aux femmes qui L'invoquent souvent (Coran 33:35, sens). Les savants sont unanimes : le dhikr et les invocations, du cœur et de la langue, sont permis pendant les règles (an-Nawawi, al-Adhkar) ; le jour de l'Aïd, les femmes qui avaient leurs règles faisaient le takbir et les invocations avec les autres (al-Bukhari 971). Pendant ton Hiver, SakinApp garde ouverts ton dhikr, tes invocations et les 99 noms d'Allah.</p></details>
-      <details><summary>SakinApp est-elle gratuite ?</summary><p>Oui. Tout ce qui touche à ta pratique (prières, pureté, jeûnes, invocations, 99 noms) restera toujours gratuit.</p></details>
-      <details><summary>Faut-il créer un compte ?</summary><p>Non. Tu ouvres SakinApp, tu réponds à trois petites questions, et c'est parti. Rien n'est envoyé sur un serveur.</p></details>
-      <details><summary>Mes données de cycle sont-elles partagées ?</summary><p>Non. SakinApp n'a ni compte ni serveur pour tes données : ton cycle, ton journal et tes prières restent sur ton téléphone. Pas de publicité, rien n'est revendu.</p></details>
-      <details><summary>Sur quels téléphones ?</summary><p>iPhone et Android. Elle est disponible sur l'App Store et sur Google Play.</p></details>
-      <details><summary>Les horaires de prière sont-ils fiables ?</summary><p>Ils sont calculés pour ta ville avec la méthode de ta mosquée (France 12°, Ligue islamique mondiale, Umm al-Qura…), et tu peux ajuster chaque prière à la minute près.</p></details>
-      <details><summary>Est-ce un moyen de contraception ?</summary><p>Non. Les prévisions sont des estimations, et SakinApp ne remplace ni un avis médical ni l'avis d'une personne de science.</p></details>
-      <details><summary>Une question, une idée ?</summary><p>Écris-moi à <a href="mailto:contact@studio-lila.fr">contact@studio-lila.fr</a>, je te réponds avec plaisir.</p></details>
+      <div class="titre rev"><h2>Ton cycle a <em>quatre saisons</em></h2><p>Chaque phase a son énergie. SakinApp t'aide à comprendre la tienne, et ses couleurs changent avec toi, jour après jour.</p></div>
+      <div class="saisons">
+        <div class="saison rev" data-saison="hiver"><div class="photo" style="background-image:url(/img/fonds/hiver-600.jpg)"><img class="med" src="/img/medaillons/lune.png" alt="" width="52" height="52" loading="lazy"></div><div class="corps"><h3 style="color:#5C2453">Hiver</h3><p>Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</p></div></div>
+        <div class="saison rev" data-saison="printemps"><div class="photo" style="background-image:url(/img/fonds/printemps-600.jpg)"><img class="med" src="/img/medaillons/pousse.png" alt="" width="52" height="52" loading="lazy"></div><div class="corps"><h3 style="color:#0B6E67">Printemps</h3><p>L'énergie remonte : le moment de reprendre ton élan.</p></div></div>
+        <div class="saison rev" data-saison="ete"><div class="photo" style="background-image:url(/img/fonds/ete-600.jpg)"><img class="med" src="/img/medaillons/soleil.png" alt="" width="52" height="52" loading="lazy"></div><div class="corps"><h3 style="color:#B24A22">Été</h3><p>Ton pic d'énergie : bouger, partager, rayonner.</p></div></div>
+        <div class="saison rev" data-saison="automne"><div class="photo" style="background-image:url(/img/fonds/automne-600.jpg)"><img class="med" src="/img/medaillons/feuille.png" alt="" width="52" height="52" loading="lazy"></div><div class="corps"><h3 style="color:#8C1F35">Automne</h3><p>On ralentit, on écoute son corps, on se prépare.</p></div></div>
+      </div>
     </div>
   </section>
 
-  <div class="appel" id="telecharger">
-    <div class="medaillons"><img src="/img/medaillons/lune.png" alt=""><img src="/img/medaillons/pousse.png" alt=""><img src="/img/medaillons/soleil.png" alt=""><img src="/img/medaillons/feuille.png" alt=""></div>
-    <h2>Prête à <em>commencer</em> ?</h2>
-    <p class="intro">Gratuite, sans compte, en français.</p>
-    <div class="boutons">
-        <a class="store" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener">
+  <section id="appli" data-saison="hiver">
+    <div class="enveloppe">
+      <div class="titre rev"><h2>Tout ce qu'il te faut, <em>au même endroit</em></h2><p>Pensée pour la femme musulmane, avec des repères religieux sourcés et un ton doux, jamais de reproche.</p></div>
+      <div class="fus">
+        <div class="liste">
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-2-humeur-b39.jpg" alt="La question du matin : comment tu te sens aujourd'hui ?" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/fleur.png" width="56" height="56" alt="" loading="lazy"><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></div>
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-4-prieres-b39.jpg" alt="Les horaires de prière du jour et la direction de la Qibla" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/tapis.png" width="56" height="56" alt="" loading="lazy"><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. Pendant tes règles, les prières se mettent en pause.</p></div>
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-3-cycle-b39.jpg" alt="Le calendrier du cycle" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/lune.png" width="56" height="56" alt="" loading="lazy"><h3>Ton cycle, simplement</h3><p>Calendrier, flux, ressentis et notes. Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></div>
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-5-purete-b39.jpg" alt="Le ghusl expliqué pas à pas" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/goutte.png" width="56" height="56" alt="" loading="lazy"><h3>Pureté et jeûnes</h3><p>Le ghusl expliqué pas à pas avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></div>
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-7-noms-b39.jpg" alt="La mémorisation des 99 noms d'Allah" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/chapelet.png" width="56" height="56" alt="" loading="lazy"><h3>Les 99 noms d'Allah</h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></div>
+          <div class="rev"><div class="capm"><div class="tel telm"><div class="ecran"><img class="on" src="/img/app-6-partage-b39.jpg" alt="Un nom d'Allah à partager en carte" width="600" height="1301" loading="lazy"></div></div></div><img class="med" src="/img/medaillons/rose.png" width="56" height="56" alt="" loading="lazy"><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></div>
+        </div>
+        <div class="cote" aria-hidden="true">
+          <div class="tel telf"><div class="ecran" id="ecranF"><img class="on" src="/img/app-2-humeur-b39.jpg" alt="" width="600" height="1301"><img src="/img/app-4-prieres-b39.jpg" alt="" width="600" height="1301" loading="lazy"><img src="/img/app-3-cycle-b39.jpg" alt="" width="600" height="1301" loading="lazy"><img src="/img/app-5-purete-b39.jpg" alt="" width="600" height="1301" loading="lazy"><img src="/img/app-7-noms-b39.jpg" alt="" width="600" height="1301" loading="lazy"><img src="/img/app-6-partage-b39.jpg" alt="" width="600" height="1301" loading="lazy"></div><div class="reflet"></div><div class="ilot"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="confiance" data-saison="ete">
+    <div class="enveloppe">
+      <div class="titre rev"><h2>Tes données <em>t'appartiennent</em></h2><p>Ton cycle, c'est intime. SakinApp a été construite pour que rien ne sorte de ton téléphone.</p></div>
+      <ul class="confiance rev">
+        <li>Pas de compte, pas de serveur : tout reste sur ton téléphone.</li>
+        <li>Pas de publicité, pas de traceur, rien n'est revendu.</li>
+        <li>Une sauvegarde que tu exportes toi-même, quand tu veux.</li>
+        <li>Des repères religieux sourcés (Coran, Bukhari, Muslim…), et les divergences entre savants signalées.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="questions" data-saison="hiver">
+    <div class="enveloppe">
+      <div class="titre rev"><h2>Tes <em>questions</em></h2></div>
+      <div class="faq rev">
+        <details><summary>Quelle application pour suivre ses règles quand on est musulmane ?</summary><p>SakinApp est une application gratuite pour iPhone et Android, pensée pour les femmes musulmanes. Elle accompagne tout ton cycle en quatre saisons, met tes prières en pause pendant tes règles, t'explique le ghusl pas à pas et compte tes jours de jeûne à rattraper. Sans compte : tes données restent sur ton téléphone.</p></details>
+        <details><summary>Qu'est-ce que les quatre saisons du cycle ?</summary><p>SakinApp donne à chaque phase du cycle le nom d'une saison : l'Hiver pour les règles (repos et douceur), le Printemps quand l'énergie remonte, l'Été pour le pic d'énergie, l'Automne quand tout ralentit. Connaître sa saison aide à comprendre ses hauts et ses bas, sans culpabiliser.</p></details>
+        <details><summary>Comment savoir quand faire le ghusl après les règles ?</summary><p>Le Coran parle du temps des règles, puis du moment où la femme se purifie (Coran 2:222). Pour savoir que les règles sont finies, Aïcha répondait aux femmes : « Ne vous pressez pas, jusqu'à voir les pertes blanches » (al-Muwatta' 2/97) ; pour celles qui n'ont pas ces pertes, les savants retiennent une sécheresse complète. Dans SakinApp, tu confirmes toi-même la fin de tes règles, puis le ghusl t'est expliqué pas à pas.</p></details>
+        <details><summary>Doit-on rattraper les prières manquées pendant les règles ?</summary><p>Non. Aïcha rapporte qu'on ordonnait aux femmes de rattraper le jeûne, mais pas la prière (Muslim 335 ; al-Bukhari 321). SakinApp met tes prières en pause pendant tes règles et compte tes jours de jeûne à rattraper.</p></details>
+        <details><summary>Peut-on faire du dhikr et des invocations pendant les règles ?</summary><p>Oui. Allah promet un pardon et une énorme récompense aux hommes et aux femmes qui L'invoquent souvent (Coran 33:35, sens). Les savants sont unanimes : le dhikr et les invocations, du cœur et de la langue, sont permis pendant les règles (an-Nawawi, al-Adhkar) ; le jour de l'Aïd, les femmes qui avaient leurs règles faisaient le takbir et les invocations avec les autres (al-Bukhari 971). Pendant ton Hiver, SakinApp garde ouverts ton dhikr, tes invocations et les 99 noms d'Allah.</p></details>
+        <details><summary>SakinApp est-elle gratuite ?</summary><p>Oui. Tout ce qui touche à ta pratique (prières, pureté, jeûnes, invocations, 99 noms) restera toujours gratuit.</p></details>
+        <details><summary>Faut-il créer un compte ?</summary><p>Non. Tu ouvres SakinApp, tu réponds à trois petites questions, et c'est parti. Rien n'est envoyé sur un serveur.</p></details>
+        <details><summary>Mes données de cycle sont-elles partagées ?</summary><p>Non. SakinApp n'a ni compte ni serveur pour tes données : ton cycle, ton journal et tes prières restent sur ton téléphone. Pas de publicité, rien n'est revendu.</p></details>
+        <details><summary>Sur quels téléphones ?</summary><p>iPhone et Android. Elle est disponible sur l'App Store et sur Google Play.</p></details>
+        <details><summary>Les horaires de prière sont-ils fiables ?</summary><p>Ils sont calculés pour ta ville avec la méthode de ta mosquée (France 12°, Ligue islamique mondiale, Umm al-Qura…), et tu peux ajuster chaque prière à la minute près.</p></details>
+        <details><summary>Est-ce un moyen de contraception ?</summary><p>Non. Les prévisions sont des estimations, et SakinApp ne remplace ni un avis médical ni l'avis d'une personne de science.</p></details>
+        <details><summary>Une question, une idée ?</summary><p>Écris-moi à <a href="mailto:contact@studio-lila.fr">contact@studio-lila.fr</a>, je te réponds avec plaisir.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" id="telecharger" data-saison="printemps">
+    <div class="enveloppe rev">
+      <div class="roue"><img data-s="hiver" src="/img/medaillons/lune.png" alt="" loading="lazy"><img data-s="printemps" class="on" src="/img/medaillons/pousse.png" alt="" loading="lazy"><img data-s="ete" src="/img/medaillons/soleil.png" alt="" loading="lazy"><img data-s="automne" src="/img/medaillons/feuille.png" alt="" loading="lazy"></div>
+      <h2>Prête à <em>commencer</em> ?</h2>
+      <p class="rassurant">Gratuite, sans compte, en français.</p>
+      <div class="boutons">
+      <a class="store" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
           <span><small>Télécharger sur</small>l'App Store</span>
         </a>
@@ -508,12 +562,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.1 6.3c-.4.2-.8.3-1.1.2l9.5-9.3zm3.9-3.2 3 1.7c.9.5.9 1.3 0 1.8l-3.1 1.8-3-3 3.1-2.3zM5.8 1.8c.3 0 .7 0 1.1.3l11.1 6.3-2.7 2.8L5.8 1.8z"/></svg>
           <span><small>Disponible sur</small>Google Play</span>
         </a>
+      </div>
+      <p class="citation">« C'est par l'évocation d'Allah que les cœurs se tranquillisent. » (Coran 13:28)</p>
     </div>
-    <p class="citation">« C'est par l'évocation d'Allah que les cœurs se tranquillisent. » (Coran 13:28)</p>
-  </div>
+  </section>
 </main>
 
 <a class="remonter" href="#" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div class="barre-bas" id="barre-bas"><div class="roue" aria-hidden="true"><img data-s="hiver" src="/img/medaillons/lune.png" alt=""><img data-s="printemps" class="on" src="/img/medaillons/pousse.png" alt=""><img data-s="ete" src="/img/medaillons/soleil.png" alt=""><img data-s="automne" src="/img/medaillons/feuille.png" alt=""></div><a href="#telecharger">Télécharger</a></div>
 <footer>
   <div class="enveloppe">
     <span>© 2026 Lila Himeur · SakinApp</span>
@@ -530,6 +586,5 @@
     </nav>
   </div>
 </footer>
-
 </body>
 </html>
