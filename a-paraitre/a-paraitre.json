@@ -8,7 +8,9 @@
         "titre": "Rattraper ses jours de jeûne avant le Ramadan",
         "resume": "Combien de temps on a, faut-il les enchaîner, et un plan doux pour y arriver, jour après jour.",
         "saison": "printemps",
-        "minutes": 6
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/rattraper-jeunes-avant-ramadan-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/rattraper-jeunes-avant-ramadan-pile.jpg"
       },
       "carte": {
         "surtitre": "🌿 Ton Printemps · Jeûne",
@@ -37,7 +39,9 @@
         "titre": "Pertes marron en fin de règles : prière et jeûne",
         "resume": "Règles ou pas ? Comment reconnaître la vraie fin de tes règles, et quand reprendre la prière et le jeûne.",
         "saison": "hiver",
-        "minutes": 6
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/pertes-marron-fin-des-regles-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/pertes-marron-fin-des-regles-pile.jpg"
       },
       "carte": {
         "surtitre": "🌙 Ton Hiver · Pureté",
@@ -66,7 +70,9 @@
         "titre": "Lire le Coran pendant les règles : les avis",
         "resume": "Toucher, réciter, écouter, téléphone ou traduction : ce que disent les écoles, sans trancher, avec les sources.",
         "saison": "hiver",
-        "minutes": 7
+        "minutes": 7,
+        "couverture": "https://sakinaap.com/img/lectures/coran-pendant-les-regles-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/coran-pendant-les-regles-pile.jpg"
       },
       "carte": {
         "surtitre": "🌙 Ton Hiver · Ta foi",
@@ -95,7 +101,9 @@
         "titre": "Règles pendant le Ramadan : que faire ?",
         "resume": "Ce qui s'arrête, ce qui reste ouvert, quand reprendre le jeûne et comment rattraper, avec les sources.",
         "saison": "hiver",
-        "minutes": 6
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/regles-pendant-le-ramadan-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/regles-pendant-le-ramadan-pile.jpg"
       },
       "carte": {
         "surtitre": "🌙 Ton Hiver · Ramadan",
@@ -124,7 +132,9 @@
         "titre": "Jeûner sans avoir fait le ghusl après les règles ?",
         "resume": "Tes règles s'arrêtent dans la nuit, le ghusl attendra le matin : ton jeûne est-il valable ? La réponse, avec les sources.",
         "saison": "hiver",
-        "minutes": 5
+        "minutes": 5,
+        "couverture": "https://sakinaap.com/img/lectures/jeuner-sans-ghusl-apres-les-regles-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/jeuner-sans-ghusl-apres-les-regles-pile.jpg"
       },
       "carte": {
         "surtitre": "🌙 Ton Hiver · Ramadan",
@@ -153,7 +163,9 @@
         "titre": "Quand reprendre la prière après les règles ?",
         "resume": "Le signe de la fin, le ghusl, puis la prière du moment et parfois celle d'avant : le retour à la prière, pas à pas.",
         "saison": "printemps",
-        "minutes": 5
+        "minutes": 5,
+        "couverture": "https://sakinaap.com/img/lectures/reprendre-la-priere-apres-les-regles-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/reprendre-la-priere-apres-les-regles-pile.jpg"
       },
       "carte": {
         "surtitre": "🌿 Ton Printemps · Prière",
@@ -182,7 +194,9 @@
         "titre": "Laylat al-Qadr pendant les règles",
         "resume": "Tu ne pries pas, mais la nuit reste à toi : invocations, dhikr, écoute du Coran, aumône. Ce que disent les sources.",
         "saison": "hiver",
-        "minutes": 6
+        "minutes": 6,
+        "couverture": "https://sakinaap.com/img/lectures/laylat-al-qadr-pendant-les-regles-couverture.jpg",
+        "pile": "https://sakinaap.com/img/lectures/laylat-al-qadr-pendant-les-regles-pile.jpg"
       },
       "carte": {
         "surtitre": "🌙 Ton Hiver · Ramadan",

@@ -167,6 +167,10 @@ def preparer(chemin):
     jour = date_de(md)
     fiche = json.loads(re.search(r'```json\s*(\{.*?\})\s*```', section(md, r'^## 1\.', r'^## 2\.'), re.S).group(1))
     slug = fiche['slug']
+    # Couverture (600×800) et pile (1200×800) de la fiche lectures.json, si les images sont dans img/lectures/.
+    for sorte in ('couverture', 'pile'):
+        if os.path.exists(os.path.join(ICI, 'img', 'lectures', f'{slug}-{sorte}.jpg')):
+            fiche[sorte] = f'https://sakinaap.com/img/lectures/{slug}-{sorte}.jpg'
     meta = section(md, r'^## 2\.', r'^---')
     titre_meta = re.search(r'\*\*Meta title\*\*[^`]*`([^`]+)`', meta).group(1)
     description = re.search(r'\*\*Meta description\*\*[^`]*`([^`]+)`', meta).group(1)
