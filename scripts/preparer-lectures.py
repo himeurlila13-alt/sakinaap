@@ -20,6 +20,14 @@ SAISONS = {
 MOIS_NUM = {m: i + 1 for i, m in enumerate(MOIS)}
 
 
+def image_lecture(slug, sorte):
+    """Nom de l'image dans img/lectures/ : la version -v2 (photos, validées par Lila le 24/12) d'abord. None si absente."""
+    for nom in (f'{slug}-{sorte}-v2.jpg', f'{slug}-{sorte}.jpg'):
+        if os.path.exists(os.path.join(ICI, 'img', 'lectures', nom)):
+            return nom
+    return None
+
+
 def date_fr(d):
     return f'{d.day}{"er" if d.day == 1 else ""} {MOIS[d.month - 1]} {d.year}'
 
@@ -169,8 +177,9 @@ def preparer(chemin):
     slug = fiche['slug']
     # Couverture (600×800) et pile (1200×800) de la fiche lectures.json, si les images sont dans img/lectures/.
     for sorte in ('couverture', 'pile'):
-        if os.path.exists(os.path.join(ICI, 'img', 'lectures', f'{slug}-{sorte}.jpg')):
-            fiche[sorte] = f'https://sakinaap.com/img/lectures/{slug}-{sorte}.jpg'
+        nom = image_lecture(slug, sorte)
+        if nom:
+            fiche[sorte] = f'https://sakinaap.com/img/lectures/{nom}'
     meta = section(md, r'^## 2\.', r'^---')
     titre_meta = re.search(r'\*\*Meta title\*\*[^`]*`([^`]+)`', meta).group(1)
     description = re.search(r'\*\*Meta description\*\*[^`]*`([^`]+)`', meta).group(1)
@@ -203,8 +212,8 @@ def preparer(chemin):
             n['@id'] = f'https://sakinaap.com/blog/{slug}#article'
             n['datePublished'] = f'{iso}T07:00:00+01:00'
             n['dateModified'] = f'{iso}T07:00:00+01:00'
-            couverture = os.path.join(ICI, 'img', 'lectures', f'{slug}-couverture.jpg')
-            n['image'] = n['image'] if os.path.exists(couverture) else f'https://sakinaap.com/img/fonds/{fond}.jpg'
+            couverture = image_lecture(slug, 'couverture')
+            n['image'] = f'https://sakinaap.com/img/lectures/{couverture}' if couverture else f'https://sakinaap.com/img/fonds/{fond}.jpg'
     image = jsonld['@graph'][0]['image']
 
     sommaire = '\n'.join(f'    <li><a href="#{ancre(t)}">{enligne(t)}</a></li>' for t in intro_titres if t != 'En bref')

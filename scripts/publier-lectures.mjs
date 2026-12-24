@@ -39,9 +39,11 @@ for (const a of dus) {
 
   // 2. La fiche pour SakinApp (couverture et pile seulement si leurs images existent)
   const fiche = { ...a.fiche };
+  // La préparation a déjà mis les adresses (version -v2 d'abord) ; sinon on cherche l'image ici.
   for (const sorte of ['couverture', 'pile']) {
-    const img = `img/lectures/${a.slug}-${sorte}.jpg`;
-    if (existsSync(join(ICI, img))) fiche[sorte] = `https://sakinaap.com/${img}`;
+    if (fiche[sorte]) continue;
+    const img = [`img/lectures/${a.slug}-${sorte}-v2.jpg`, `img/lectures/${a.slug}-${sorte}.jpg`].find((f) => existsSync(join(ICI, f)));
+    if (img) fiche[sorte] = `https://sakinaap.com/${img}`;
   }
   lectures.lectures = [fiche, ...lectures.lectures.filter((l) => l.slug !== a.slug)];
 
