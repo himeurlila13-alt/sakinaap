@@ -241,6 +241,14 @@ footer a:hover{text-decoration:underline}
   .stores{gap:14px;margin-top:14px}.gar{margin-top:14px}
   .telH{clip-path:inset(0 0 30% 0)}
 }
+/* Bouton de la fin : même style que la barre du bas ; il remonte aux badges du haut (un seul badge App Store par page, règle Apple) */
+.btnT{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 7px 0 24px;border-radius:999px;color:#fff;
+  background:linear-gradient(180deg,#3B2F2A,#2D2420);box-shadow:0 12px 26px rgba(45,36,32,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.btnT .bt{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.btnT .bt b{font-size:16.5px;font-weight:700;letter-spacing:.1px}.btnT .bt small{font-size:12px;font-weight:500;opacity:.88;margin-top:2px}
+.btnT .rond{flex:none;width:44px;height:44px;border-radius:50%;background:#C9A96E;color:#2D2420;display:flex;align-items:center;justify-content:center}
+.btnT .rond svg{width:22px;height:22px;stroke-width:2.2}
+.btnT:hover{background:#3B2F2A}
 @media(max-width:375px){.stores{--bh:44px}h1{font-size:28px}.sais{gap:4px}.sc{flex-basis:calc((100% - 12px) / 4)}.sc .cc{padding:6px 4px 9px}.sc h3 img{display:none}.enveloppe{padding:0 14px}}
 </style>
 <script type="application/ld+json">
@@ -455,7 +463,7 @@ footer a:hover{text-decoration:underline}
 <h1>Vis ton cycle en harmonie avec ta foi.</h1>
 <p class="lead">SakinApp te dit dans quelle saison de ton cycle tu es, t'annonce la prière et chaque matin, un verset ou un hadith pour penser à Allah.</p>
 </div>
-<div class="stores"><a class="badge" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener"><img src="/img/badge-app-store-fr.svg" alt="Télécharger dans l'App Store" width="171" height="54"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=com.sakinaap.app" rel="noopener"><img src="/img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="182" height="70"></a></div>
+<div class="stores" id="telecharger"><a class="badge" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener"><img src="/img/badge-app-store-fr.svg" alt="Télécharger dans l'App Store" width="171" height="54"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=com.sakinaap.app" rel="noopener"><img src="/img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="182" height="70"></a></div>
 <ul class="gar">
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Gratuite</li>
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Sans compte</li>
@@ -526,10 +534,10 @@ footer a:hover{text-decoration:underline}
 <details><summary>Une question, une idée ?</summary><p>Écris-moi à <a href="mailto:contact@studio-lila.fr">contact@studio-lila.fr</a>, je te réponds avec plaisir.</p></details>
 </div></div></section>
 
-<section class="fin" id="telecharger"><div class="enveloppe">
+<section class="fin" id="commencer"><div class="enveloppe">
 <div class="arche" aria-hidden="true"></div>
-<div><h2>Prête à commencer ?</h2><p class="sous">Gratuite, sans compte, en français.</p>
-<div class="stores"><a class="badge" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener"><img src="/img/badge-app-store-fr.svg" alt="Télécharger dans l'App Store" width="171" height="54" loading="lazy"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=com.sakinaap.app" rel="noopener"><img src="/img/badge-google-play-fr.png" alt="Disponible sur Google Play" width="182" height="70" loading="lazy"></a></div></div>
+<div><h2>Prête à commencer&nbsp;?</h2><p class="sous">Gratuite, sans compte, en français.</p>
+<a class="btnT" href="#telecharger"><span class="bt"><b>Télécharger SakinApp</b><small>Gratuite · iPhone et Android</small></span><span class="rond" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></span></a></div>
 <p class="verset">« C'est par l'évocation d'Allah que les cœurs se tranquillisent. »<small>(Coran 13:28)</small></p>
 </div></section>
 </main>
