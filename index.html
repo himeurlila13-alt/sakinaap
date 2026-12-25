@@ -158,6 +158,43 @@
     .remonter { animation: apparaitre linear both; animation-timeline: scroll(root); animation-range: 0 400px; }
     @keyframes apparaitre { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
   }
+  /* Maquette du 25/12 : éléments repris du site B */
+  h1 { text-wrap: balance; }
+  .ecrans { padding: 8px 0 24px; }
+  .trio { position: relative; height: 430px; max-width: 640px; margin: 0 auto; }
+  .tel { position: absolute; aspect-ratio: 600 / 1300; background: #1b1617; box-shadow: 0 0 0 1.5px #cfc3c6, 0 40px 60px -20px rgba(60,20,40,.45), 0 14px 24px -10px rgba(60,20,40,.25); }
+  .tel .ecran { position: absolute; overflow: hidden; background: #FAF6F0; }
+  .tel .ecran img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .trio .tel { width: 180px; padding: 5px; border-radius: 30px; } .trio .tel .ecran { inset: 5px; border-radius: 25px; }
+  .trio .t1 { left: 6%; top: 56px; transform: rotate(-8deg); z-index: 1; }
+  .trio .t3 { right: 6%; top: 56px; transform: rotate(8deg); z-index: 1; }
+  .trio .t2 { left: 50%; top: 0; width: 196px; transform: translateX(-50%); z-index: 2; }
+  .sais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .sc { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(45,36,32,.08); }
+  .sc .ph { height: 120px; background-size: cover; background-position: center; }
+  .sc.hiver .ph { background-image: url(/img/fonds/hiver-600.jpg); } .sc.printemps .ph { background-image: url(/img/fonds/printemps-600.jpg); }
+  .sc.ete .ph { background-image: url(/img/fonds/ete-600.jpg); } .sc.automne .ph { background-image: url(/img/fonds/automne-600.jpg); }
+  .sc .cc { flex: 1; padding: 14px 18px 18px; margin-top: -18px; position: relative; border-radius: 16px 16px 0 0; }
+  .sc h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 600; }
+  .sc h3 img { width: 26px; height: 26px; border-radius: 50%; }
+  .sc p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #2D2420; }
+  .sc.hiver .cc { background: #F6ECF2; } .sc.hiver h3 { color: #5C2453; }
+  .sc.printemps .cc { background: #E7F6F2; } .sc.printemps h3 { color: #0B6E67; }
+  .sc.ete .cc { background: #FFF0E8; } .sc.ete h3 { color: #B24A22; }
+  .sc.automne .cc { background: #F9E8EB; } .sc.automne h3 { color: #8C1F35; }
+  .court { display: none; }
+  @media (max-width: 1020px) { .sais { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .ecrans { padding: 0 0 12px; }
+    .trio { height: 278px; } .trio .tel { width: 108px; border-radius: 22px; padding: 4px; } .trio .tel .ecran { inset: 4px; border-radius: 18px; }
+    .trio .t2 { width: 128px; } .trio .t1 { left: 6%; top: 34px; } .trio .t3 { right: 6%; top: 34px; }
+    .long { display: none; } .court { display: inline; }
+    .sais { display: flex; gap: 5px; }
+    .sc { flex: 0 0 calc((100% - 15px) / 4); min-width: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(45,36,32,.08); }
+    .sc .ph { height: 40px; } .sc .cc { padding: 7px 5px 10px; margin-top: -6px; border-radius: 9px 9px 0 0; }
+    .sc h3 { font-size: 12px; gap: 3px; white-space: nowrap; } .sc h3 img { width: 13px; height: 13px; } .sc p { font-size: 12px; line-height: 1.25; margin-top: 5px; }
+  }
+  @media (max-width: 375px) { .sais { gap: 4px; } .sc { flex-basis: calc((100% - 12px) / 4); } .sc .cc { padding: 6px 4px 9px; } .sc h3 img { display: none; } }
   </style>
 <script type="application/ld+json">
 {
@@ -369,7 +406,7 @@
     <div class="enveloppe">
       <div>
         <p class="surtitre">Pour la femme musulmane</p>
-        <h1>Tes hauts et tes bas <em>ont un sens.</em></h1>
+        <h1>Vis ton cycle en harmonie <em>avec ta foi.</em></h1>
         <p class="chapo">SakinApp est la compagne de tout ton cycle : tu connais ta saison du jour, ta prière suit tes règles, et chaque matin un mot doux te ramène vers Allah.</p>
         <div class="boutons">
         <a class="store" href="https://apps.apple.com/fr/app/sakinapp/id6823710440" rel="noopener">
@@ -387,27 +424,25 @@
     </div>
   </div>
 
+  <section class="ecrans" aria-label="Aperçu de SakinApp">
+    <div class="enveloppe">
+      <div class="trio" role="img" aria-label="Trois écrans de SakinApp : les règles, les prières et les 99 noms d'Allah">
+        <div class="tel t1"><div class="ecran"><img src="/img/ecran-regles-104.webp" alt="" width="480" height="1040" loading="lazy"></div></div>
+        <div class="tel t3"><div class="ecran"><img src="/img/ecran-noms-104.webp" alt="" width="480" height="1040" loading="lazy"></div></div>
+        <div class="tel t2"><div class="ecran"><img src="/img/ecran-prieres-104.webp" alt="" width="480" height="1040" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="saisons">
     <div class="enveloppe">
       <h2>Ton cycle a <em>quatre saisons</em></h2>
       <p class="intro">Chaque phase a son énergie. SakinApp t'aide à comprendre la tienne, et ses couleurs changent avec toi, jour après jour.</p>
-      <div class="saisons">
-        <div class="saison t-hiver">
-          <div class="photo" style="background-image:url(/img/fonds/hiver-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/lune.png" alt="" width="64" height="64"><b>Hiver</b><span>Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span></div>
-        </div>
-        <div class="saison t-printemps">
-          <div class="photo" style="background-image:url(/img/fonds/printemps-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/pousse.png" alt="" width="64" height="64"><b>Printemps</b><span>L'énergie remonte : le moment de reprendre ton élan.</span></div>
-        </div>
-        <div class="saison t-ete">
-          <div class="photo" style="background-image:url(/img/fonds/ete-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/soleil.png" alt="" width="64" height="64"><b>Été</b><span>Ton pic d'énergie : bouger, partager, rayonner.</span></div>
-        </div>
-        <div class="saison t-automne">
-          <div class="photo" style="background-image:url(/img/fonds/automne-600.jpg)"></div>
-          <div class="corps"><img class="medaillon" src="/img/medaillons/feuille.png" alt="" width="64" height="64"><b>Automne</b><span>On ralentit, on écoute son corps, on se prépare.</span></div>
-        </div>
+      <div class="sais">
+        <div class="sc hiver"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/lune-112.webp" alt="" width="26" height="26" loading="lazy">Hiver</h3><p><span class="long">Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span><span class="court">Repos et douceur.</span></p></div></div>
+        <div class="sc printemps"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/pousse-112.webp" alt="" width="26" height="26" loading="lazy">Printemps</h3><p><span class="long">L'énergie remonte : le moment de reprendre ton élan.</span><span class="court">L'énergie remonte.</span></p></div></div>
+        <div class="sc ete"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/soleil-112.webp" alt="" width="26" height="26" loading="lazy">Été</h3><p><span class="long">Ton pic d'énergie : bouger, partager, rayonner.</span><span class="court">Pic d'énergie : bouger et rayonner.</span></p></div></div>
+        <div class="sc automne"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/feuille-112.webp" alt="" width="26" height="26" loading="lazy">Automne</h3><p><span class="long">On ralentit, on écoute son corps, on se prépare.</span><span class="court">On ralentit et on se prépare.</span></p></div></div>
       </div>
     </div>
   </section>
