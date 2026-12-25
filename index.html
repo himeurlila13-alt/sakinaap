@@ -203,6 +203,21 @@
     .avis-haut .avis blockquote { flex: 0 0 84%; scroll-snap-align: start; }
     .avis-haut .avis p { font-size: 16px; }
   }
+  /* La barre « Télécharger » du téléphone (reprise du site B) : cachée sur le premier écran, elle glisse dès que les badges du haut sortent de l'écran (barre.js) */
+  .barreM { display: none; }
+  @media (max-width: 760px) {
+    body { padding-bottom: 84px; }
+    .remonter { bottom: calc(86px + env(safe-area-inset-bottom)); }
+    .barreM { display: flex; position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; height: 56px; padding: 0 7px 0 22px; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border-radius: 999px; background: #2D2420; box-shadow: 0 8px 18px rgba(45,36,32,.3); text-decoration: none; }
+    .barreM .bt { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .barreM .bt b { font-size: 16.5px; font-weight: 700; letter-spacing: .1px; }
+    .barreM .bt small { font-size: 12px; font-weight: 500; opacity: .88; margin-top: 2px; }
+    .barreM .rond { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #C9A96E; color: #2D2420; display: flex; align-items: center; justify-content: center; }
+    .barreM .rond svg { width: 22px; height: 22px; }
+  }
+  html.js-barre .barreM { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(calc(100% + 24px)); transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+  html.js-barre .barreM.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .35s ease, transform .35s ease, visibility 0s; }
+  @media (prefers-reduced-motion: reduce) { html.js-barre .barreM { transition: opacity .2s, visibility 0s linear .2s; transform: none; } }
   </style>
 <script type="application/ld+json">
 {
@@ -395,6 +410,7 @@
 </script>
 <link rel="stylesheet" href="/menu.css">
 <script src="/menu.js" defer></script>
+<script src="/barre.js"></script>
 </head>
 <body>
 
@@ -554,6 +570,7 @@
   </div>
 </main>
 
+<a class="barreM" href="#telecharger"><span class="bt"><b>Télécharger SakinApp</b><small>Gratuite · sans compte</small></span><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></span></a>
 <a class="remonter" href="#" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <footer>
   <div class="enveloppe">
