@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="5yd5T0VRhKOjGoTBDrffVbHkfUax7NKvmfufzVO-5Hc" />
 <meta name="msvalidate.01" content="A693E55848D9C325673ADB67B5200A34" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SakinApp · Application de cycle et de prière pour la femme musulmane</title>
+<title>SakinApp · Vis ton cycle en harmonie avec ta foi</title>
 <meta name="description" content="SakinApp, pour la femme musulmane : ton cycle en 4 saisons, tes règles et ta prière, le ghusl pas à pas, les 99 noms d'Allah. Gratuite, sans compte, sur iPhone et Android.">
 <meta name="theme-color" content="#5C2453">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/img/logo-rose-180.png">
 <link rel="canonical" href="https://sakinaap.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SakinApp · Tes hauts et tes bas ont un sens">
+<meta property="og:title" content="SakinApp · Vis ton cycle en harmonie avec ta foi">
 <meta property="og:description" content="Ton cycle a 4 saisons. SakinApp t'aide à les connaître, à vivre ta prière au fil du mois et à garder Allah au cœur de tes journées.">
 <meta property="og:image" content="https://sakinaap.com/img/fonds/ete.jpg">
 <meta property="og:url" content="https://sakinaap.com/">
@@ -33,9 +33,6 @@
     --ete: #FF8E5E; --ete-f: #C2552B; --automne: #C0354F; --automne-f: #8C1F35;
     --voile: 250,246,240;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --creme: #1A1513; --carte: #241D1A; --encre: #F3ECE4; --gris: #B9A99E; --sable: #3A302A; --or: #D9B97A; --hiver: #D08DBE; --filet: rgba(201,169,110,.35); --voile: 26,21,19; }
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--creme); color: var(--encre); font: 17px/1.6 "DM Sans", system-ui, sans-serif; }
@@ -52,7 +49,6 @@
   .barre nav a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--filet); background: rgba(var(--voile),.7); color: var(--encre); text-decoration: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(92,36,83,.06); }
   .barre nav a:hover { background: var(--carte); border-color: var(--hiver); }
   .barre nav a.pastille { color: var(--hiver-f); font-weight: 600; border-color: rgba(166,85,145,.45); }
-  @media (prefers-color-scheme: dark) { .barre nav a.pastille { color: var(--hiver); } }
   /* Tablette et téléphone : les pastilles passent sous le logo, Blog et Fiches offertes en premier. */
   @media (max-width: 900px) {
     .barre { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
@@ -135,7 +131,6 @@
   .remonter { position: fixed; right: 18px; bottom: 18px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--carte); border: 1px solid var(--filet); color: var(--hiver-f); text-decoration: none; box-shadow: 0 6px 18px rgba(92,36,83,.16); }
   .remonter:hover { border-color: var(--hiver); }
   .remonter svg { width: 20px; height: 20px; }
-  @media (prefers-color-scheme: dark) { .remonter { color: var(--hiver); } }
   @supports (animation-timeline: scroll()) {
     .remonter { animation: apparaitre linear both; animation-timeline: scroll(root); animation-range: 0 400px; }
     @keyframes apparaitre { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
@@ -230,7 +225,6 @@
   }
   /* I2 : surtitre doré assez contrasté (5,8:1) ; en mode sombre, l'or clair reste */
   .surtitre { color: #7A5C28; }
-  @media (prefers-color-scheme: dark) { .surtitre { color: var(--or); } }
   /* P1 : toute la ligne de chaque question est touchable (48 px) */
   #questions details { padding: 0; } #questions summary { padding: 14px 20px; min-height: 48px; } #questions details p { padding: 0 20px 16px; }
   /* P4 : la flèche « remonter » ne monte au-dessus de la barre que quand la barre est là */
@@ -238,6 +232,16 @@
     html.js-barre .remonter { bottom: calc(18px + env(safe-area-inset-bottom)); transition: bottom .35s; }
     html.js-barre body:has(.barreM.visible) .remonter { bottom: calc(86px + env(safe-area-inset-bottom)); }
   }
+  /* Choix de Lila (25/12) : source sous chaque avis, cartes compactes sur téléphone */
+  .avis .source { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+  @media (max-width: 560px) {
+    #appli .carte { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 16px 18px; border-radius: 18px; }
+    #appli .carte .medaillon { width: 48px; height: 48px; grid-row: span 2; }
+    #appli .carte h3 { margin: 2px 0 4px; font-size: 18px; }
+    #appli .carte p { font-size: 15px; line-height: 1.5; }
+    #appli .grille { gap: 10px; }
+  }
+  #appli { padding-bottom: 30px; }
   </style>
 <script type="application/ld+json">
 {
@@ -477,11 +481,13 @@
           <div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>«&nbsp;Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍&nbsp;»</p>
           <cite>Aya, 21 ans</cite>
+          <span class="source">avis reçu en mai 2026</span>
         </blockquote>
         <blockquote class="carte">
           <div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>«&nbsp;Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien&nbsp;»</p>
           <cite>Lisa, 33 ans</cite>
+          <span class="source">avis reçu en mai 2026</span>
         </blockquote>
       </div>
     </div>

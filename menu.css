@@ -1,4 +1,5 @@
 /* Menu commun à toutes les pages de sakinaap.com (barre élégante, ☰ sur téléphone). */
+:root { color-scheme: light; } /* Le site reste toujours clair, comme SakinApp (choix de Lila, 25/12). */
 .menu-site {
   --m-creme: 250,246,240; --m-encre: #2D2420; --m-rose: #A65591; --m-rose-f: #5C2453; --m-or: #C9A96E;
   position: sticky; top: 0; z-index: 50; display: block; margin: 0; gap: 0;
@@ -7,9 +8,6 @@
 }
 /* Le fond flouté est sur un calque à part : sinon le grand menu du téléphone resterait coincé dans la barre. */
 .menu-site::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--m-creme), .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-@media (prefers-color-scheme: dark) {
-  .menu-site { --m-creme: 26,21,19; --m-encre: #F3ECE4; --m-rose: #D08DBE; --m-rose-f: #F0C9E4; --m-or: #D9B97A; }
-}
 .menu-int { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .menu-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 0; line-height: 1; }
 .menu-logo img { width: 38px; height: 38px; border-radius: 10px; }
