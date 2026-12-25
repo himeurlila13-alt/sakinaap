@@ -218,6 +218,21 @@
   html.js-barre .barreM { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(calc(100% + 24px)); transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
   html.js-barre .barreM.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .35s ease, transform .35s ease, visibility 0s; }
   @media (prefers-reduced-motion: reduce) { html.js-barre .barreM { transition: opacity .2s, visibility 0s linear .2s; transform: none; } }
+  /* Le bandeau « Ton cycle est intime » (repris du site B), juste après les saisons */
+  section.conf { background: #F7E8E1; padding: 0; margin: 10px 0 30px; }
+  .conf .enveloppe { display: grid; grid-template-columns: minmax(0,1.4fr) repeat(3, minmax(0,1fr)); align-items: center; gap: 22px; padding-top: 24px; padding-bottom: 24px; }
+  .gros { display: flex; align-items: center; gap: 20px; font-family: "Playfair Display", Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.3; padding-right: 24px; border-right: 1px solid #E8DDD0; color: #2D2420; }
+  .gros-t { font: inherit; color: inherit; margin: 0; }
+  .ci { display: flex; align-items: center; gap: 12px; font-size: 13.5px; line-height: 1.35; color: #2D2420; }
+  .conf img.med { width: 44px; height: 44px; flex: none; border-radius: 50%; } .gros img.med { width: 52px; height: 52px; }
+  @media (max-width: 1020px) { .conf .enveloppe { grid-template-columns: 1fr 1fr 1fr; } .gros { grid-column: 1 / -1; border: 0; padding: 0; } }
+  @media (max-width: 760px) {
+    section.conf { background: none; margin: 0 0 10px; }
+    .conf .enveloppe { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px 6px; margin: 0 16px; padding: 20px 10px 18px; background: #FFFBF3; border-radius: 18px; box-shadow: 0 2px 10px rgba(45,36,32,.06); }
+    .gros { grid-column: 1 / -1; flex-direction: column; gap: 10px; text-align: center; border: 0; padding: 0; font-size: 19px; line-height: 1.25; }
+    .ci { flex-direction: column; text-align: center; gap: 8px; font-size: 12px; line-height: 1.3; }
+    .gros img.med { width: 56px; height: 56px; } .ci img.med { width: 52px; height: 52px; }
+  }
   </style>
 <script type="application/ld+json">
 {
@@ -490,6 +505,15 @@
     </div>
   </section>
 
+  <section id="confiance" class="conf">
+    <div class="enveloppe">
+      <div class="gros"><img class="med" src="/img/medaillons/donnees-cadenas-112.webp" alt="" width="52" height="52" loading="lazy"><h2 class="gros-t">Ton cycle est intime.<br>Tes données le restent.</h2></div>
+      <div class="ci"><img class="med" src="/img/medaillons/donnees-porte-112.webp" alt="" width="44" height="44" loading="lazy"><span>Sans compte<br>ni inscription</span></div>
+      <div class="ci"><img class="med" src="/img/medaillons/donnees-rose-cloche-112.webp" alt="" width="44" height="44" loading="lazy"><span>Sans publicité<br>ni traceur</span></div>
+      <div class="ci"><img class="med" src="/img/medaillons/donnees-telephone-112.webp" alt="" width="44" height="44" loading="lazy"><span>Tout reste sur<br>ton téléphone</span></div>
+    </div>
+  </section>
+
   <section id="appli" style="padding-top:20px">
     <div class="enveloppe">
       <h2>Tout ce qu'il te faut, <em>au même endroit</em></h2>
@@ -518,20 +542,6 @@
     </div>
   </section>
 
-  <section id="confiance">
-    <div class="enveloppe">
-      <div class="confiance">
-        <h2>Tes données <em>t'appartiennent</em></h2>
-        <p class="intro">Ton cycle, c'est intime. SakinApp a été construite pour que rien ne sorte de ton téléphone.</p>
-        <ul>
-          <li>Pas de compte, pas de serveur : tout reste sur ton téléphone.</li>
-          <li>Pas de publicité, pas de traceur, rien n'est revendu.</li>
-          <li>Une sauvegarde que tu exportes toi-même, quand tu veux.</li>
-          <li>Des repères religieux sourcés (Coran, Bukhari, Muslim…), et les divergences entre savants signalées.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
 
   <section id="questions">
