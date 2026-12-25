@@ -6,7 +6,7 @@
 <meta name="msvalidate.01" content="A693E55848D9C325673ADB67B5200A34" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SakinApp · Application de cycle et de prière pour la femme musulmane</title>
-<meta name="description" content="SakinApp, l'application des femmes musulmanes : ton cycle en 4 saisons, tes règles et ta prière, le ghusl pas à pas, les 99 noms d'Allah. Gratuite, sans compte, sur iPhone et Android.">
+<meta name="description" content="SakinApp, pour la femme musulmane : ton cycle en 4 saisons, tes règles et ta prière, le ghusl pas à pas, les 99 noms d'Allah. Gratuite, sans compte, sur iPhone et Android.">
 <meta name="theme-color" content="#5C2453">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/logo-rose-192.png" type="image/png" sizes="192x192">
@@ -17,6 +17,12 @@
 <meta property="og:description" content="Ton cycle a 4 saisons. SakinApp t'aide à les connaître, à vivre ta prière au fil du mois et à garder Allah au cœur de tes journées.">
 <meta property="og:image" content="https://sakinaap.com/img/fonds/ete.jpg">
 <meta property="og:url" content="https://sakinaap.com/">
+<meta property="og:site_name" content="SakinApp">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Roses et pêches dans la lumière d'été">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -87,17 +93,6 @@
   .medaillon { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--carte); box-shadow: 0 6px 16px -8px rgba(45,36,32,.4); }
 
   /* Les saisons : une carte photo par saison, son médaillon posé à cheval. */
-  .saisons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .saison { background: var(--carte); border: 1px solid var(--filet); border-radius: 24px; overflow: hidden; }
-  .saison .photo { aspect-ratio: 3 / 2; background-size: cover; background-position: center; }
-  .saison .corps { padding: 0 20px 22px; }
-  .saison .medaillon { margin-top: -34px; margin-bottom: 8px; position: relative; }
-  .saison b { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 23px; display: block; }
-  .saison span { font-size: 15px; color: var(--gris); }
-  .t-hiver b { color: var(--hiver); } .t-printemps b { color: var(--printemps-f); } .t-ete b { color: var(--ete-f); } .t-automne b { color: var(--automne); }
-  @media (prefers-color-scheme: dark) { .t-printemps b { color: var(--printemps); } .t-ete b { color: var(--ete); } }
-  @media (max-width: 920px) { .saisons { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .saisons { grid-template-columns: 1fr; } }
 
   .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .carte { background: var(--carte); border: 1px solid var(--filet); border-radius: 24px; padding: 24px; }
@@ -107,21 +102,8 @@
   @media (max-width: 860px) { .grille { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .grille { grid-template-columns: 1fr; } }
 
-  .captures { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 22px; }
-  .captures figure { margin: 0; flex: 0 0 auto; width: 230px; scroll-snap-align: center; text-align: center; }
-  .captures img { width: 100%; height: auto; border-radius: 28px; border: 5px solid #fff; box-shadow: 0 18px 36px -20px rgba(45,36,32,.55); }
-  .captures figcaption { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--gris); font-size: 15px; margin-top: 10px; }
 
   /* Confiance : la photo de l'onglet Âme, sous un voile prune. */
-  .confiance { position: relative; overflow: hidden; color: #fff; border-radius: 32px; padding: 54px 40px; background: url(/img/fonds/ame.jpg) center / cover; }
-  .confiance::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(92,36,83,.94) 0%, rgba(92,36,83,.84) 55%, rgba(166,85,145,.6) 100%); }
-  .confiance > * { position: relative; }
-  .confiance h2 em { color: #F6D9EC; }
-  .confiance .intro { color: rgba(255,255,255,.88); }
-  .confiance ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
-  .confiance li { padding-left: 28px; position: relative; }
-  .confiance li::before { content: "✦"; position: absolute; left: 0; color: #F2D29B; }
-  @media (max-width: 640px) { .confiance { padding: 38px 22px; } .confiance ul { grid-template-columns: 1fr; } }
 
   .avis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .avis blockquote { margin: 0; }
@@ -210,7 +192,7 @@
     .remonter { bottom: calc(86px + env(safe-area-inset-bottom)); }
     .barreM { display: flex; position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; height: 56px; padding: 0 7px 0 22px; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border-radius: 999px; background: #2D2420; box-shadow: 0 8px 18px rgba(45,36,32,.3); text-decoration: none; }
     .barreM .bt { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .barreM .bt b { font-size: 16.5px; font-weight: 700; letter-spacing: .1px; }
+    .barreM .bt b { font-size: 16.5px; font-weight: 600; letter-spacing: .1px; }
     .barreM .bt small { font-size: 12px; font-weight: 500; opacity: .88; margin-top: 2px; }
     .barreM .rond { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #C9A96E; color: #2D2420; display: flex; align-items: center; justify-content: center; }
     .barreM .rond svg { width: 22px; height: 22px; }
@@ -248,7 +230,7 @@
    "operatingSystem": "iOS, Android",
    "applicationCategory": "HealthApplication",
    "applicationSubCategory": "Cycle menstruel et pratique religieuse",
-   "inLanguage": "fr",
+   "inLanguage": ["fr", "en"],
    "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
@@ -431,7 +413,7 @@
 
 <header class="menu-site">
   <div class="menu-int">
-    <a class="menu-logo" href="/"><img src="/img/logo-rose.png" alt=""><span>SakinApp</span></a>
+    <a class="menu-logo" href="/"><img src="/img/logo-rose-96.png" alt="" width="38" height="38"><span>SakinApp</span></a>
     <nav class="menu-liens" aria-label="Menu principal"><a href="/" aria-current="page">Découvrir</a><a href="/#saisons">Ton cycle</a><a href="/blog">Lectures</a><a href="/fiches">Fiches offertes</a><a href="/#questions">Questions</a><a class="menu-btn" href="/#telecharger">Télécharger</a></nav>
     <details class="menu-tel">
       <summary aria-label="Menu"><span class="ouvrir" aria-hidden="true">☰</span><span class="fermer" aria-hidden="true">✕</span></summary>
@@ -459,7 +441,7 @@
         </div>
         <p class="rassurant">Gratuite · sans compte · tes données restent sur ton téléphone</p>
       </div>
-      <img class="telephone" src="/img/app-1-accueil.jpg" alt="L'accueil de SakinApp : la photo de la saison, un mot doux et une invocation" width="600" height="1301">
+      <img class="telephone" src="/img/app-1-accueil.jpg" alt="L'accueil de SakinApp : la photo de la saison, un mot doux et une invocation" width="600" height="1301" fetchpriority="high">
     </div>
   </div>
 
@@ -467,14 +449,14 @@
     <div class="enveloppe">
       <h2>Elles ont testé <em>SakinApp</em></h2>
       <p class="intro">Les mots de sœurs qui ont essayé la première version de SakinApp.</p>
-      <div class="avis">
+      <div class="avis" tabindex="0" aria-label="Avis">
         <blockquote class="carte">
-          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍 »</p>
           <cite>Aya, 21 ans</cite>
         </blockquote>
         <blockquote class="carte">
-          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien »</p>
           <cite>Lisa, 33 ans</cite>
         </blockquote>
@@ -496,7 +478,7 @@
     <div class="enveloppe">
       <h2>Ton cycle a <em>quatre saisons</em></h2>
       <p class="intro">Chaque phase a son énergie. SakinApp t'aide à comprendre la tienne, et ses couleurs changent avec toi, jour après jour.</p>
-      <div class="sais">
+      <div class="sais" tabindex="0" aria-label="Les quatre saisons du cycle">
         <div class="sc hiver"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/lune-112.webp" alt="" width="26" height="26" loading="lazy">Hiver</h3><p><span class="long">Tes règles : repos et douceur. La prière se met en pause, ton lien avec Allah continue.</span><span class="court">Repos et douceur.</span></p></div></div>
         <div class="sc printemps"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/pousse-112.webp" alt="" width="26" height="26" loading="lazy">Printemps</h3><p><span class="long">L'énergie remonte : le moment de reprendre ton élan.</span><span class="court">L'énergie remonte.</span></p></div></div>
         <div class="sc ete"><div class="ph"></div><div class="cc"><h3><img src="/img/medaillons/soleil-112.webp" alt="" width="26" height="26" loading="lazy">Été</h3><p><span class="long">Ton pic d'énergie : bouger, partager, rayonner.</span><span class="court">Pic d'énergie : bouger et rayonner.</span></p></div></div>
@@ -519,12 +501,12 @@
       <h2>Tout ce qu'il te faut, <em>au même endroit</em></h2>
       <p class="intro">Pensée pour la femme musulmane, avec des repères religieux sourcés et un ton doux, jamais de reproche.</p>
       <div class="grille">
-        <div class="carte"><img class="medaillon" src="/img/medaillons/fleur.png" alt="" width="56" height="56"><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/tapis.png" alt="" width="56" height="56"><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. Pendant tes règles, les prières se mettent en pause.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/lune.png" alt="" width="56" height="56"><h3>Ton cycle, simplement</h3><p>Calendrier, flux, ressentis et notes. Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/goutte.png" alt="" width="56" height="56"><h3>Pureté et jeûnes</h3><p>Le ghusl expliqué pas à pas avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/chapelet.png" alt="" width="56" height="56"><h3>Les 99 noms d'Allah</h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></div>
-        <div class="carte"><img class="medaillon" src="/img/medaillons/rose.png" alt="" width="56" height="56"><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/fleur-112.webp" alt="" width="56" height="56" loading="lazy"><h3>Un mot pour chaque matin</h3><p>Dis comment tu te sens : tu reçois un mot doux selon ta saison et une invocation authentique, avec sa source.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/tapis-112.webp" alt="" width="56" height="56" loading="lazy"><h3>Tes prières, sans culpabilité</h3><p>Horaires précis pour ta ville et la méthode de ta mosquée, et l'adhan si tu le souhaites. Pendant tes règles, les prières se mettent en pause.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/lune-112.webp" alt="" width="56" height="56" loading="lazy"><h3>Ton cycle, simplement</h3><p>Calendrier, flux, ressentis et notes. Des prévisions qui apprennent de tes cycles, et tes tendances saison par saison.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/goutte-112.webp" alt="" width="56" height="56" loading="lazy"><h3>Pureté et jeûnes</h3><p>Le ghusl expliqué pas à pas avec ses sources, et tes jours de Ramadan à rattraper, comptés pour toi.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/chapelet-112.webp" alt="" width="56" height="56" loading="lazy"><h3>Les 99 noms d'Allah</h3><p>Découvre-les et mémorise-les à ton rythme, avec des révisions espacées et une petite fête tous les 10 noms.</p></div>
+        <div class="carte"><img class="medaillon" src="/img/medaillons/rose-112.webp" alt="" width="56" height="56" loading="lazy"><h3>De jolies cartes à partager</h3><p>Chaque invocation et chaque nom d'Allah se partage en carte, sur la photo de ta saison. Et des rappels doux, quand tu veux.</p></div>
       </div>
     </div>
   </section>
@@ -551,7 +533,7 @@
   </section>
 
   <div class="appel" id="telecharger">
-    <div class="medaillons"><img src="/img/medaillons/lune.png" alt=""><img src="/img/medaillons/pousse.png" alt=""><img src="/img/medaillons/soleil.png" alt=""><img src="/img/medaillons/feuille.png" alt=""></div>
+    <div class="medaillons"><img src="/img/medaillons/lune-112.webp" alt="" width="48" height="48" loading="lazy"><img src="/img/medaillons/pousse-112.webp" alt="" width="48" height="48" loading="lazy"><img src="/img/medaillons/soleil-112.webp" alt="" width="48" height="48" loading="lazy"><img src="/img/medaillons/feuille-112.webp" alt="" width="48" height="48" loading="lazy"></div>
     <h2>Prête à <em>commencer</em> ?</h2>
     <p class="intro">Gratuite, sans compte, en français.</p>
     <div class="boutons">
