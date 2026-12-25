@@ -188,13 +188,13 @@
     .ecrans { padding: 0 0 12px; }
     .trio { height: 278px; } .trio .tel { width: 108px; border-radius: 22px; padding: 4px; } .trio .tel .ecran { inset: 4px; border-radius: 18px; }
     .trio .t2 { width: 128px; } .trio .t1 { left: 6%; top: 34px; } .trio .t3 { right: 6%; top: 34px; }
-    .long { display: none; } .court { display: inline; }
-    .sais { display: flex; gap: 5px; }
-    .sc { flex: 0 0 calc((100% - 15px) / 4); min-width: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(45,36,32,.08); }
-    .sc .ph { height: 40px; } .sc .cc { padding: 7px 5px 10px; margin-top: -6px; border-radius: 9px 9px 0 0; }
-    .sc h3 { font-size: 12px; gap: 3px; white-space: nowrap; } .sc h3 img { width: 13px; height: 13px; } .sc p { font-size: 12px; line-height: 1.25; margin-top: 5px; }
+    /* Les saisons en carrousel : on fait glisser du doigt, la carte suivante dépasse pour le montrer */
+    .sais { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sais::-webkit-scrollbar { display: none; }
+    .sc { flex: 0 0 74%; scroll-snap-align: start; border-radius: 16px; }
+    .sc .ph { height: 130px; } .sc .cc { padding: 14px 16px 18px; }
+    .sc h3 { font-size: 19px; } .sc p { font-size: 14.5px; }
   }
-  @media (max-width: 375px) { .sais { gap: 4px; } .sc { flex-basis: calc((100% - 12px) / 4); } .sc .cc { padding: 6px 4px 9px; } .sc h3 img { display: none; } }
   </style>
 <script type="application/ld+json">
 {
