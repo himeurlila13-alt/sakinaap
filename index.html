@@ -195,6 +195,14 @@
     .sc .ph { height: 130px; } .sc .cc { padding: 14px 16px 18px; }
     .sc h3 { font-size: 19px; } .sc p { font-size: 14.5px; }
   }
+  /* Les avis juste après le haut ; sur téléphone, on les fait glisser comme les saisons */
+  .avis-haut { padding-top: 36px; padding-bottom: 20px; }
+  @media (max-width: 820px) {
+    .avis-haut .avis { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+    .avis-haut .avis::-webkit-scrollbar { display: none; }
+    .avis-haut .avis blockquote { flex: 0 0 84%; scroll-snap-align: start; }
+    .avis-haut .avis p { font-size: 16px; }
+  }
   </style>
 <script type="application/ld+json">
 {
@@ -424,6 +432,25 @@
     </div>
   </div>
 
+  <section id="avis" class="avis-haut">
+    <div class="enveloppe">
+      <h2>Elles ont testé <em>SakinApp</em></h2>
+      <p class="intro">Les mots de sœurs qui ont essayé la première version de SakinApp.</p>
+      <div class="avis">
+        <blockquote class="carte">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍 »</p>
+          <cite>Aya, 21 ans</cite>
+        </blockquote>
+        <blockquote class="carte">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien »</p>
+          <cite>Lisa, 33 ans</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
   <section class="ecrans" aria-label="Aperçu de SakinApp">
     <div class="enveloppe">
       <div class="trio" role="img" aria-label="Trois écrans de SakinApp : les règles, les prières et les 99 noms d'Allah">
@@ -490,24 +517,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="enveloppe">
-      <h2>Elles ont testé <em>SakinApp</em></h2>
-      <p class="intro">Les mots de sœurs qui ont essayé la première version de SakinApp.</p>
-      <div class="avis">
-        <blockquote class="carte">
-          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-          <p>« Cette application a tout changé pour moi. Tout ce que je cherchais, je l'ai trouvé ici. C'est l'une des applications les plus complètes qui existe pour une femme musulmane (ou pas). Un grand merci à la créatrice, je suis trop satisfaite ❤️😍 »</p>
-          <cite>Aya, 21 ans</cite>
-        </blockquote>
-        <blockquote class="carte">
-          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
-          <p>« Enfin une application pensée pour les femmes sans culpabilisation 🤍 Cycle menstruel, prières, dhikr, bien-être... tout est pensé selon notre phase du cycle, avec énormément de douceur et de bienveillance. Une vraie bulle apaisante au quotidien »</p>
-          <cite>Lisa, 33 ans</cite>
-        </blockquote>
-      </div>
-    </div>
-  </section>
 
   <section id="questions">
     <div class="enveloppe">
